@@ -187,8 +187,17 @@ int main()
 
         return -1;
     }
+    
+        // ====================================
+        // Step 7: Create OpenGL texture
+        // ====================================
 
-
+        if (!renderer.createTexture())
+        {       
+            renderer.cleanup();
+            return -1;
+        }
+    
     // =========================================
     // 6. CUDA INPUT MEMORY ALLOCATION
     // =========================================
@@ -415,16 +424,6 @@ int main()
 
         pboMapped = false;
 
-
-        // -------------------------------------
-        // Step 7: Create OpenGL texture
-        // -------------------------------------
-
-        if (!renderer.createTexture())
-        {       
-            renderer.cleanup();
-            return false;
-        }
 
         // -------------------------------------
         // Step 8: Update OpenGL texture from PBO
