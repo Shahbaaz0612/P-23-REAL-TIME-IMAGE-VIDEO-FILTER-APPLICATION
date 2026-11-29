@@ -21,9 +21,12 @@ public:
     // Update texture using PBO
     bool updateTextureFromPBO(GLuint pbo);
 
-    // Render texture
- //   void render();
+	//creat VAO and VBO
+	bool createQuad();
 
+ /*   // Render texture
+	 void render();
+*/
     // Check window status
     bool shouldClose();
 
@@ -49,22 +52,22 @@ private:
     // OpenGL texture
     GLuint texture = 0;
 
-    // Shader program
-    GLuint shaderProgram = 0;
-
     bool glfwInitialized = false;
     
-    /*    // VAO and VBO
+	// VAO and VBO
     GLuint VAO = 0;
     GLuint VBO = 0;
 
-    // Shader uniform locations
+/*	// Shader program
+    GLuint shaderProgram = 0;
+
+	// Shader uniform locations
     GLint textureLocation = -1;
     GLint grayLocation = -1;
 
     bool createShaderProgram();
-
-    bool createQuad();  */
+*/
+    
 };
 
 #endif
