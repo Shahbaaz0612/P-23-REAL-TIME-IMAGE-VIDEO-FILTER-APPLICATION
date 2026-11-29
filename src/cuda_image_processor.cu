@@ -59,9 +59,9 @@ void blur_kernel(const unsigned char* d_input, unsigned char* d_blur, int width,
                 }
 
                 int index = (x + width * y) * 3;
-                d_blur[index] = sumB/49;
-                d_blur[index+1] = sumG/49;
-                d_blur[index+2] = sumR/49;
+                d_blur[index] = sumB/9;
+                d_blur[index+1] = sumG/9;
+                d_blur[index+2] = sumR/9;
         }
 }
 	
