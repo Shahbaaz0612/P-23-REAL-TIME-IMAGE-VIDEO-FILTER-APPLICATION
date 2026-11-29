@@ -155,12 +155,10 @@ int main()
     CudaGLInterop interop;
 
     // Make OpenGL context current
-
     renderer.makeContextCurrent();
 
 
     // Create PBO and allocate memory
-
     if (!interop.createPBO(pboSize))
     {
         cout << "PBO creation failed!" << endl;
@@ -174,7 +172,6 @@ int main()
 
 
     // Register PBO with CUDA
-
     if (!interop.registerPBOWithCUDA())
     {
         cout << "PBO registration failed!" << endl;
@@ -188,18 +185,29 @@ int main()
         return -1;
     }
     
-        // ====================================
-        // Step 7: Create OpenGL texture
-        // ====================================
+    // ====================================
+    // 6. Create OpenGL texture
+    // ====================================
 
         if (!renderer.createTexture())
         {       
             renderer.cleanup();
             return -1;
         }
+
+    
+    // ============================ 
+    // 7. Create VAO and VBO..
+    // ============================ 
+    if (!renderer.createQuad())
+    {
+        renderer.cleanup();
+        return -1;
+    }
+
     
     // =========================================
-    // 6. CUDA INPUT MEMORY ALLOCATION
+    // 8. CUDA INPUT MEMORY ALLOCATION
     // =========================================
 
     unsigned char* d_input = nullptr;
@@ -227,10 +235,10 @@ int main()
 
 
     // =========================================
-    // 7. CONFIGURE CUDA GRID AND BLOCK
+    // 9. CONFIGURE CUDA GRID AND BLOCK
     // =========================================
 
-    dim3 block(16, 16);
+    dim3 block(32, 8);
 
     dim3 grid(
         (width + block.x - 1) / block.x,
@@ -243,7 +251,7 @@ int main()
 
 
     // =========================================
-    // 8. FRAME PROCESSING LOOP
+    // 10. FRAME PROCESSING LOOP
     // =========================================
 
     unsigned char* d_output = nullptr;
@@ -447,14 +455,13 @@ int main()
 
 
     // =========================================
-    // 10. CLEANUP
+    // 11. CLEANUP
     // =========================================
 
     cout << "\nReleasing resources..." << endl;
 
 
     // Unmap PBO if it is still mapped
-
     if (pboMapped)
     {
         cudaDeviceSynchronize();
@@ -467,7 +474,6 @@ int main()
 
 
     // Free CUDA input memory
-
     if (d_input != nullptr)
     {
         cudaFree(d_input);
@@ -477,19 +483,16 @@ int main()
 
 
     // Cleanup CUDA-OpenGL interoperability
-
     renderer.makeContextCurrent();
 
     interop.cleanup();
 
 
     // Release camera
-
     camera.releaseCamera();
 
 
     // Cleanup OpenGL resources
-
     renderer.cleanup();
 
 
