@@ -15,6 +15,9 @@ public:
     // Make OpenGL context current
     void makeContextCurrent();
 
+	// Creat texture
+    bool createTexture();
+
     // Update texture using PBO
     bool updateTextureFromPBO(GLuint pbo);
 
@@ -51,9 +54,6 @@ private:
 
     bool glfwInitialized = false;
     
-    // Internal functions
-    bool createTexture();
-
     /*    // VAO and VBO
     GLuint VAO = 0;
     GLuint VBO = 0;
