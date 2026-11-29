@@ -157,7 +157,6 @@ bool OpenGLRenderer::createTexture()
 
 //============================ updating Textures using PBO ===========================
 
-
 bool OpenGLRenderer::updateTextureFromPBO(GLuint pbo)
 {
     if (pbo == 0 || texture == 0)
@@ -231,7 +230,82 @@ bool OpenGLRenderer::updateTextureFromPBO(GLuint pbo)
     return true;
 }
 
-//==================================================
+//================================ VAO and VBO creation ==================================
+
+bool OpenGLRenderer::createQuad()
+{
+    // Position and texture coordinates
+    float vertices[] =
+    {
+        // Position        // Texture coordinates
+        -1.0f, -1.0f,      0.0f, 1.0f,
+
+         1.0f, -1.0f,      1.0f, 1.0f,
+
+        -1.0f,  1.0f,      0.0f, 0.0f,
+
+         1.0f,  1.0f,      1.0f, 0.0f
+    };
+
+
+    // Generate VAO
+    glGenVertexArrays(1, &VAO);
+
+    glBindVertexArray(VAO);
+
+
+    // Generate VBO
+    glGenBuffers(1, &VBO);
+
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+
+    // Copy vertex data into VBO
+    glBufferData(
+        GL_ARRAY_BUFFER,
+        sizeof(vertices),
+        vertices,
+        GL_STATIC_DRAW
+    );
+
+
+    // Position attribute
+    glVertexAttribPointer(
+        0,
+        2,
+        GL_FLOAT,
+        GL_FALSE,
+        4 * sizeof(float),
+        (void*)0
+    );
+
+    glEnableVertexAttribArray(0);
+
+
+    // Texture coordinate attribute
+    glVertexAttribPointer(
+        1,
+        2,
+        GL_FLOAT,
+        GL_FALSE,
+        4 * sizeof(float),
+        (void*)(2 * sizeof(float))
+    );
+
+    glEnableVertexAttribArray(1);
+
+
+    // Unbind VBO and VAO
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+    glBindVertexArray(0);
+
+    cout << "VAO and VBO created successfully!" << endl;
+
+    return true;
+}
+
+//=========================================================================================
 
 // Check window status
 bool OpenGLRenderer::shouldClose()
