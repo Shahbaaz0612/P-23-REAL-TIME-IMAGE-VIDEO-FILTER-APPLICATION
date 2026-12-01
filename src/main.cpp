@@ -249,7 +249,18 @@ int main()
     cout << "\nCUDA initialization completed!" << endl;
     cout << "Starting frame processing..." << endl;
 
+    
+    // ==============================
+    // 10. Create shader program
+    // ==============================
+    
+    if (!renderer.createShaderProgram())
+    {
+        renderer.cleanup();
+        return -1;
+    }
 
+    
     // =========================================
     // 10. FRAME PROCESSING LOOP
     // =========================================
@@ -405,7 +416,6 @@ int main()
         // -------------------------------------
         // Step 5: Synchronize CUDA
         // -------------------------------------
-
         err = cudaDeviceSynchronize();
 
         if (err != cudaSuccess)
@@ -421,7 +431,6 @@ int main()
         // -------------------------------------
         // Step 6: Unmap PBO
         // -------------------------------------
-
         if (!interop.unmapPBO())
         {
             cout << "PBO unmapping failed!" << endl;
@@ -436,7 +445,6 @@ int main()
         // -------------------------------------
         // Step 8: Update OpenGL texture from PBO
         // -------------------------------------
-
         if (!renderer.updateTextureFromPBO(interop.getPBO()))
         {
             cout << "Texture update failed!" << endl;
@@ -449,7 +457,6 @@ int main()
         // -------------------------------------
         // Step 9: Process OpenGL window events
         // -------------------------------------
-
         renderer.pollEvents();
     }
 
