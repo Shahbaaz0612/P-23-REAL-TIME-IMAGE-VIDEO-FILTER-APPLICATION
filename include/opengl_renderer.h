@@ -23,6 +23,8 @@ public:
 
 	//creat VAO and VBO
 	bool createQuad();
+	
+	bool createShaderProgram();
 
  /*   // Render texture
 	 void render();
@@ -58,15 +60,13 @@ private:
     GLuint VAO = 0;
     GLuint VBO = 0;
 
-/*	// Shader program
+	// Shader program
     GLuint shaderProgram = 0;
 
 	// Shader uniform locations
     GLint textureLocation = -1;
     GLint grayLocation = -1;
 
-    bool createShaderProgram();
-*/
     
 };
 
