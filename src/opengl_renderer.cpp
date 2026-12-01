@@ -247,18 +247,15 @@ bool OpenGLRenderer::createQuad()
          1.0f,  1.0f,      1.0f, 0.0f
     };
 
-
     // Generate VAO
     glGenVertexArrays(1, &VAO);
 
     glBindVertexArray(VAO);
 
-
     // Generate VBO
     glGenBuffers(1, &VBO);
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
-
 
     // Copy vertex data into VBO
     glBufferData(
@@ -267,7 +264,6 @@ bool OpenGLRenderer::createQuad()
         vertices,
         GL_STATIC_DRAW
     );
-
 
     // Position attribute
     glVertexAttribPointer(
@@ -281,7 +277,6 @@ bool OpenGLRenderer::createQuad()
 
     glEnableVertexAttribArray(0);
 
-
     // Texture coordinate attribute
     glVertexAttribPointer(
         1,
@@ -294,13 +289,228 @@ bool OpenGLRenderer::createQuad()
 
     glEnableVertexAttribArray(1);
 
-
     // Unbind VBO and VAO
     glBindBuffer(GL_ARRAY_BUFFER, 0);
 
     glBindVertexArray(0);
 
     cout << "VAO and VBO created successfully!" << endl;
+
+    return true;
+}
+
+//================================ SHADER CREATION ==================================
+
+bool OpenGLRenderer::createShaderProgram()
+{
+    // ==============================
+    // VERTEX SHADER SOURCE
+    // ==============================
+    const char* vertexShaderSource = R"(
+
+        #version 330 core
+
+        layout(location = 0) in vec2 aPosition;
+
+        layout(location = 1) in vec2 aTexCoord;
+
+        out vec2 TexCoord;
+
+        void main()
+        {
+            gl_Position = vec4(aPosition, 0.0, 1.0);
+
+            TexCoord = aTexCoord;
+        }
+
+    )";
+
+    // ==============================
+    // FRAGMENT SHADER SOURCE
+    // ==============================
+    const char* fragmentShaderSource = R"(
+
+        #version 330 core
+
+        in vec2 TexCoord;
+
+        out vec4 FragColor;
+
+        uniform sampler2D imageTexture;
+
+        uniform int isGray;
+
+        void main()
+        {
+            vec4 pixel = texture(imageTexture, TexCoord);
+
+            if (isGray == 1)
+            {
+                FragColor = vec4(
+                    pixel.r,
+                    pixel.r,
+                    pixel.r,
+                    1.0
+                );
+            }
+            else
+            {
+                FragColor = vec4(pixel.rgb, 1.0);
+            }
+        }
+
+    )";
+
+    // =================================
+    // CREATE VERTEX SHADER
+    // =================================
+    GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+
+    glShaderSource(
+        vertexShader,
+        1,
+        &vertexShaderSource,
+        nullptr
+    );
+
+    glCompileShader(vertexShader);
+
+    GLint success;
+
+    glGetShaderiv(
+        vertexShader,
+        GL_COMPILE_STATUS,
+        &success
+    );
+
+    if (!success)
+    {
+        char infoLog[512];
+
+        glGetShaderInfoLog(
+            vertexShader,
+            512,
+            nullptr,
+            infoLog
+        );
+
+        cout << "Vertex shader compilation failed: "
+             << infoLog << endl;
+
+        glDeleteShader(vertexShader);
+
+        return false;
+    }
+
+    // =================================
+    // CREATE FRAGMENT SHADER
+    // =================================
+    GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+
+    glShaderSource(
+        fragmentShader,
+        1,
+        &fragmentShaderSource,
+        nullptr
+    );
+
+    glCompileShader(fragmentShader);
+
+    glGetShaderiv(
+        fragmentShader,
+        GL_COMPILE_STATUS,
+        &success
+    );
+
+    if (!success)
+    {
+        char infoLog[512];
+
+        glGetShaderInfoLog(
+            fragmentShader,
+            512,
+            nullptr,
+            infoLog
+        );
+
+        cout << "Fragment shader compilation failed: "
+             << infoLog << endl;
+
+        glDeleteShader(vertexShader);
+
+        glDeleteShader(fragmentShader);
+
+        return false;
+    }
+
+
+    // =================================
+    // CREATE SHADER PROGRAM
+    // =================================
+    shaderProgram = glCreateProgram();
+
+    glAttachShader(shaderProgram, vertexShader);
+
+    glAttachShader(shaderProgram, fragmentShader);
+
+    glLinkProgram(shaderProgram);
+
+    glGetProgramiv(
+        shaderProgram,
+        GL_LINK_STATUS,
+        &success
+    );
+
+
+    // Deleting shader object after linking
+    glDeleteShader(vertexShader);
+
+    glDeleteShader(fragmentShader);
+
+    if (!success)
+    {
+        char infoLog[512];
+
+        glGetProgramInfoLog(
+            shaderProgram,
+            512,
+            nullptr,
+            infoLog
+        );
+
+        cout << "Shader linking failed: "
+             << infoLog << endl;
+
+        glDeleteProgram(shaderProgram);
+
+        shaderProgram = 0;
+
+        return false;
+    }
+
+
+    // =================================
+    // GET UNIFORM LOCATIONS
+    // =================================
+    textureLocation = glGetUniformLocation(
+        shaderProgram,
+        "imageTexture"
+    );
+
+    grayLocation = glGetUniformLocation(
+        shaderProgram,
+        "isGray"
+    );
+
+    // Set texture unit 0
+    glUseProgram(shaderProgram);
+    
+    glUniform1i(textureLocation, 0);
+
+    glUseProgram(0);
+
+
+    cout << "Shaders compiled and linked successfully!" << endl;
 
     return true;
 }
@@ -344,9 +554,29 @@ void OpenGLRenderer::cleanup()
             texture = 0;
         }
 
+        // Delete VBO
+        if (VBO != 0)
+        {
+            glDeleteBuffers(1, &VBO);
+            VBO = 0;
+        }
+
+        // Delete VAO
+        if (VAO != 0)
+        {
+            glDeleteVertexArrays(1, &VAO);
+            VAO = 0;
+        }
+       
+         // Delete shader program
+        if (shaderProgram != 0)
+        {
+            glDeleteProgram(shaderProgram);
+            shaderProgram = 0;
+        }
+        
         // Destroy window
         glfwDestroyWindow(window);
-
         window = nullptr;
     }
 
