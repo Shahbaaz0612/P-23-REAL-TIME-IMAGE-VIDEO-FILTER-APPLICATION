@@ -26,9 +26,9 @@ public:
 	
 	bool createShaderProgram();
 
- /*   // Render texture
+    // Render texture
 	 void render();
-*/
+
     // Check window status
     bool shouldClose();
 
