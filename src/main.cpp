@@ -453,7 +453,9 @@ int main()
             break;
         }
 
-
+        // Render processed image
+        renderer.render();
+        
         // -------------------------------------
         // Step 9: Process OpenGL window events
         // -------------------------------------
