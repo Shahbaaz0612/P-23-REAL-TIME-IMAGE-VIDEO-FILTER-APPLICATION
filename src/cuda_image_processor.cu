@@ -26,7 +26,7 @@ void gray_kernel(const unsigned char* d_input, unsigned char* d_gray, int width,
                 int index = (y * width + x) * 3;
                 int i = (y * width + x);
 
-                d_gray[i] =  (0.11 * d_input[index]) + (0.587 * d_input[index+1]) + (0.299 * d_input[index+2]);
+                d_gray[i] =  (0.114f * d_input[index]) + (0.587f * d_input[index+1]) + (0.299f * d_input[index+2]);
         }
 }
 
@@ -41,7 +41,7 @@ void blur_kernel(const unsigned char* d_input, unsigned char* d_blur, int width,
                 int sumB = 0, sumG = 0, sumR = 0;
 
                 for(int dy=-1; dy<=1; dy++){
-
+					int count = 0;
                         for(int dx = -1; dx <= 1; dx++){
 
                                 int yy = y + dy;
@@ -54,14 +54,15 @@ void blur_kernel(const unsigned char* d_input, unsigned char* d_blur, int width,
                                         sumB += d_input[pixel];
                                         sumG += d_input[pixel+1];
                                         sumR += d_input[pixel+2];
+										count++;
                                 }
                         }
                 }
 
                 int index = (x + width * y) * 3;
-                d_blur[index] = sumB/9;
-                d_blur[index+1] = sumG/9;
-                d_blur[index+2] = sumR/9;
+                d_blur[index] = sumB/count;
+                d_blur[index+1] = sumG/count;
+                d_blur[index+2] = sumR/count;
         }
 }
 	
