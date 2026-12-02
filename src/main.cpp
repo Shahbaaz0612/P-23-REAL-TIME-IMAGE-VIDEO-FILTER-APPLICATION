@@ -192,6 +192,7 @@ int main()
         if (!renderer.createTexture())
         {       
             renderer.cleanup();
+            camera.releaseCamera();
             return -1;
         }
 
@@ -202,6 +203,7 @@ int main()
     if (!renderer.createQuad())
     {
         renderer.cleanup();
+        camera.releaseCamera();
         return -1;
     }
 
@@ -257,6 +259,7 @@ int main()
     if (!renderer.createShaderProgram())
     {
         renderer.cleanup();
+        camera.releaseCamera();
         return -1;
     }
 
