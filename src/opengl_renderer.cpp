@@ -515,6 +515,71 @@ bool OpenGLRenderer::createShaderProgram()
     return true;
 }
 
+//================================ OPENGL RENDERING ==================================
+
+void OpenGLRenderer::render()
+{
+    // Make OpenGL context current
+    makeContextCurrent();
+
+    // Set viewport
+    glViewport(
+        0,
+        0,
+        width,
+        height
+    );
+
+    // Clear the screen
+    glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    // Activate shader program
+    glUseProgram(shaderProgram);
+
+    // Activate texture unit 0
+    glActiveTexture(GL_TEXTURE0);
+
+    // Bind texture
+    glBindTexture(
+        GL_TEXTURE_2D,
+        texture
+    );
+
+    // Tell shader to use texture unit 0
+    glUniform1i(
+        textureLocation,
+        0
+    );
+
+    // Select grayscale or RGB display
+    glUniform1i(
+        grayLocation,
+        (channels == 1) ? 1 : 0
+    );
+
+    // Bind VAO
+    glBindVertexArray(VAO);
+
+    // Draw rectangle
+    glDrawArrays(
+        GL_TRIANGLE_STRIP,
+        0,
+        4
+    );
+
+    // Unbind resources
+    glBindVertexArray(0);
+
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    glUseProgram(0);
+
+    // Swap front and back buffers
+    glfwSwapBuffers(window);
+}
+
 //=========================================================================================
 
 // Check window status
