@@ -39,10 +39,11 @@ void blur_kernel(const unsigned char* d_input, unsigned char* d_blur, int width,
         if(x<width && y<height){
 
                 int sumB = 0, sumG = 0, sumR = 0;
+		int count = 0;
 
-                for(int dy=-1; dy<=1; dy++){
-					int count = 0;
-                        for(int dx = -1; dx <= 1; dx++){
+		for(int dy=-1; dy<=1; dy++){
+
+			for(int dx = -1; dx <= 1; dx++){
 
                                 int yy = y + dy;
                                 int xx = x + dx;
@@ -54,7 +55,7 @@ void blur_kernel(const unsigned char* d_input, unsigned char* d_blur, int width,
                                         sumB += d_input[pixel];
                                         sumG += d_input[pixel+1];
                                         sumR += d_input[pixel+2];
-										count++;
+					count++;
                                 }
                         }
                 }
@@ -72,8 +73,12 @@ cudaError_t launch_inversion_kernel(const unsigned char* d_input,
                              int height,
                              dim3 grid,
                              dim3 block) {
+	
+	cudaEventRecord(start);
+        
+	inversion_kernel<<<grid, block>>>(d_input, d_invert, width, height);
 
-        inversion_kernel<<<grid, block>>>(d_input, d_invert, width, height);
+	cudaEventRecord(stop);
 
 	return cudaGetLastError();
 }
@@ -84,8 +89,12 @@ cudaError_t launch_gray_kernel(const unsigned char* d_input,
                         int height,
                         dim3 grid,
                         dim3 block) {
+
+	cudaEventRecord(start);
         
 	gray_kernel<<<grid, block>>>(d_input, d_gray, width, height);
+
+	cudaEventRecord(stop);
 
 	return cudaGetLastError();
 }
@@ -97,10 +106,28 @@ cudaError_t launch_blur_kernel(const unsigned char* d_input,
                         int height,
                         dim3 grid,
                         dim3 block) {
-        
+
+	cudaEventRecord(start);
+	
 	blur_kernel<<<grid, block>>>(d_input, d_blur, width, height);
+
+	cudaEventRecord(stop);
 
 	return cudaGetLastError();
 }
+
+void initCudaEvents() {
+    cudaEventCreate(&start);
+    cudaEventCreate(&stop);
+}
+
+void destroyCudaEvents() {
+    cudaEventDestroy(start);
+    cudaEventDestroy(stop);
+}
+
+cudaEvent_t start, stop;
+float executionTime = 0.0f;
+
 
 

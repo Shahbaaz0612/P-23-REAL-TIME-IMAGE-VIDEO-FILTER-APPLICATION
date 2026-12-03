@@ -13,6 +13,7 @@ using namespace std;
 // Available filter
 enum class Filter
 {
+//	ORIGINAL = 0,	
     INVERSION = 1,
     GRAYSCALE = 2,
     BLUR = 3
@@ -30,6 +31,8 @@ int main()
     cout << "   CUDA IMAGE VIDEO FILTER APPLICATION" << endl;
     cout << "======================================" << endl;
 
+
+  //  cout << "0. Original" << endl;
     cout << "1. Image Inversion" << endl;
     cout << "2. Grayscale" << endl;
     cout << "3. Box Blur" << endl;
@@ -263,7 +266,11 @@ int main()
         return -1;
     }
 
-    
+
+    //cuda Event Creation(Calculating Execution Time)    
+	initCudaEvents();
+
+
     // =========================================
     // 10. FRAME PROCESSING LOOP
     // =========================================
@@ -315,6 +322,12 @@ int main()
 
             exitCode = -1;
             break;
+        }
+	
+	cv::imshow("Original", frame);
+	
+	if(cv::waitKey(1) == 27){
+	       	break;
         }
 
 
@@ -416,10 +429,10 @@ int main()
         }
 
 
-        // -------------------------------------
-        // Step 5: Synchronize CUDA
-        // -------------------------------------
-        err = cudaDeviceSynchronize();
+        // ----------------------------------------------------------
+        // Step 5: Synchronize CUDA & Calculate kernel execution time
+        // ----------------------------------------------------------
+        err = cudaEventSynchronize(stop);
 
         if (err != cudaSuccess)
         {
@@ -430,6 +443,9 @@ int main()
             break;
         }
 
+	cudaEventElapsedTime(&executionTime, start, stop);
+
+	cout<< "Execution Time: " << executionTime << endl;
 
         // -------------------------------------
         // Step 6: Unmap PBO
@@ -493,6 +509,9 @@ int main()
         d_input = nullptr;
     }
 
+	
+    //destroy cuda Events
+    destroyCudaEvents();
 
     // Cleanup CUDA-OpenGL interoperability
     renderer.makeContextCurrent();
