@@ -2,6 +2,15 @@
 #define CUDA_IMAGE_PROCESSOR_H
 
 #include <cuda_runtime.h>
+#include <device_launch_parameters.h>
+
+extern cudaEvent_t start, stop;
+extern float executionTime;
+
+void initCudaEvents();
+
+void destroyCudaEvents();
+
 cudaError_t launch_inversion_kernel(const unsigned char* d_input,
                              unsigned char* d_invert,
                              int width,
