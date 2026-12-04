@@ -30,43 +30,94 @@ void gray_kernel(const unsigned char* d_input, unsigned char* d_gray, int width,
         }
 }
 
-__global__
-void blur_kernel(const unsigned char* d_input, unsigned char* d_blur, int width, int height){
+__global__ void blur_kernel(const unsigned char *input, unsigned char *output, int width,int height)
+{
+    int filter_size = 7;
+    int halo_pixel = (filter_size - 1) / 2;
 
-        int x = threadIdx.x + blockIdx.x * blockDim.x;
-        int y = threadIdx.y + blockIdx.y * blockDim.y;
+    int tile_size = blockDim.x + 2 * halo_pixel;
 
-        if(x<width && y<height){
+    // Shared memory for 22 x 22 pixels, 3 channels (BGR)
+    __shared__ unsigned char tile[22][22][3];
 
-                int sumB = 0, sumG = 0, sumR = 0;
-		int count = 0;
+    // Thread coordinates inside the block
+    int tx = threadIdx.x;
+    int ty = threadIdx.y;
 
-		for(int dy=-1; dy<=1; dy++){
+    // Step 1: Load pixels from global memory into shared memory
+    for(int y = ty; y < tile_size; y += blockDim.y)
+    {
+        for(int x = tx; x < tile_size; x += blockDim.x)
+        {
+            // Original image coordinates
+            int globalx = blockIdx.x * blockDim.x + x - halo_pixel;
+            int globaly = blockIdx.y * blockDim.y + y - halo_pixel;
 
-			for(int dx = -1; dx <= 1; dx++){
+            if(globalx >= 0 && globalx < width && globaly >= 0 && globaly < height)
+            {
+                int index = (globaly * width + globalx) * 3;
 
-                                int yy = y + dy;
-                                int xx = x + dx;
-
-                                if(xx>=0 && xx<width && yy>=0 && yy<height){
-
-                                        int pixel = (xx + yy * width) * 3;
-
-                                        sumB += d_input[pixel];
-                                        sumG += d_input[pixel+1];
-                                        sumR += d_input[pixel+2];
-					count++;
-                                }
-                        }
-                }
-
-                int index = (x + width * y) * 3;
-                d_blur[index] = sumB/count;
-                d_blur[index+1] = sumG/count;
-                d_blur[index+2] = sumR/count;
+                tile[y][x][0] = input[index];
+                tile[y][x][1] = input[index + 1];
+                tile[y][x][2] = input[index + 2];
+            }
+            else
+            {
+                // Zero padding at image boundaries
+                tile[y][x][0] = 0;
+                tile[y][x][1] = 0;
+                tile[y][x][2] = 0;
+            }
         }
+    }
+
+    // Step 2: Wait until all threads finish loading
+    __syncthreads();
+
+    // Step 3: Calculate output image coordinates
+    int x = blockIdx.x * blockDim.x + threadIdx.x;
+    int y = blockIdx.y * blockDim.y + threadIdx.y;
+
+    if(x < width && y < height)
+    {
+        // Corresponding center position in shared memory
+        int sx = tx + halo_pixel;
+        int sy = ty + halo_pixel;
+
+        int fx, fy;
+
+        int blue_sum = 0;
+        int green_sum = 0;
+        int red_sum = 0;
+
+        // Step 4: Apply 7x7 box blur
+        for(fy = 0; fy < filter_size; fy++)
+        {
+            for(fx = 0; fx < filter_size; fx++)
+            {
+                blue_sum += tile[sy + fy - halo_pixel][sx + fx - halo_pixel][0];
+
+                green_sum += tile[sy + fy - halo_pixel][sx + fx - halo_pixel][1];
+
+                red_sum += tile[sy + fy - halo_pixel][sx + fx - halo_pixel][2];
+            }
+        }
+
+        // Step 5: Calculate average intensity
+        int blue_avg = blue_sum / (filter_size * filter_size);
+        int green_avg = green_sum / (filter_size * filter_size);
+        int red_avg = red_sum / (filter_size * filter_size);
+
+        // Step 6: Write blurred pixel into output image
+        int index = (y * width + x) * 3;
+
+        output[index] = blue_avg;
+        output[index + 1] = green_avg;
+        output[index + 2] = red_avg;
+    }
 }
-	
+
+
 cudaError_t launch_inversion_kernel(const unsigned char* d_input,
                              unsigned char* d_invert,
                              int width,
