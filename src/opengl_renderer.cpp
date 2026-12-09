@@ -355,7 +355,7 @@ bool OpenGLRenderer::createShaderProgram()
             }
             else
             {
-                FragColor = vec4(pixel.rgb, 1.0);
+		FragColor = vec4(pixel.rgb, 1.0);
             }
         }
 
