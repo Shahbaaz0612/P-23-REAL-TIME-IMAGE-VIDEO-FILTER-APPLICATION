@@ -243,7 +243,7 @@ int main()
     // 9. CONFIGURE CUDA GRID AND BLOCK
     // =========================================
 
-    dim3 block(32, 8);
+    dim3 block(16, 16);
 
     dim3 grid(
         (width + block.x - 1) / block.x,
