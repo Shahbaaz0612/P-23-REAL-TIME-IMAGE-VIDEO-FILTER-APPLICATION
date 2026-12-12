@@ -1048,6 +1048,7 @@ CMakeFiles/image_filter.dir/src/main.cpp.o: /home/mirafra/cuda/P-23-REAL-TIME-IM
   /usr/include/c++/13/bits/uses_allocator_args.h \
   /usr/include/c++/13/bits/utility.h \
   /usr/include/c++/13/bits/vector.tcc \
+  /usr/include/c++/13/cassert \
   /usr/include/c++/13/cctype \
   /usr/include/c++/13/cerrno \
   /usr/include/c++/13/cfloat \
@@ -1129,6 +1130,187 @@ CMakeFiles/image_filter.dir/src/main.cpp.o: /home/mirafra/cuda/P-23-REAL-TIME-IM
   /usr/include/errno.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
+  /usr/include/glm/common.hpp \
+  /usr/include/glm/detail/_fixes.hpp \
+  /usr/include/glm/detail/_vectorize.hpp \
+  /usr/include/glm/detail/compute_common.hpp \
+  /usr/include/glm/detail/compute_vector_relational.hpp \
+  /usr/include/glm/detail/func_common.inl \
+  /usr/include/glm/detail/func_exponential.inl \
+  /usr/include/glm/detail/func_geometric.inl \
+  /usr/include/glm/detail/func_integer.inl \
+  /usr/include/glm/detail/func_matrix.inl \
+  /usr/include/glm/detail/func_packing.inl \
+  /usr/include/glm/detail/func_trigonometric.inl \
+  /usr/include/glm/detail/func_vector_relational.inl \
+  /usr/include/glm/detail/qualifier.hpp \
+  /usr/include/glm/detail/setup.hpp \
+  /usr/include/glm/detail/type_float.hpp \
+  /usr/include/glm/detail/type_half.hpp \
+  /usr/include/glm/detail/type_half.inl \
+  /usr/include/glm/detail/type_mat2x2.hpp \
+  /usr/include/glm/detail/type_mat2x2.inl \
+  /usr/include/glm/detail/type_mat2x3.hpp \
+  /usr/include/glm/detail/type_mat2x3.inl \
+  /usr/include/glm/detail/type_mat2x4.hpp \
+  /usr/include/glm/detail/type_mat2x4.inl \
+  /usr/include/glm/detail/type_mat3x2.hpp \
+  /usr/include/glm/detail/type_mat3x2.inl \
+  /usr/include/glm/detail/type_mat3x3.hpp \
+  /usr/include/glm/detail/type_mat3x3.inl \
+  /usr/include/glm/detail/type_mat3x4.hpp \
+  /usr/include/glm/detail/type_mat3x4.inl \
+  /usr/include/glm/detail/type_mat4x2.hpp \
+  /usr/include/glm/detail/type_mat4x2.inl \
+  /usr/include/glm/detail/type_mat4x3.hpp \
+  /usr/include/glm/detail/type_mat4x3.inl \
+  /usr/include/glm/detail/type_mat4x4.hpp \
+  /usr/include/glm/detail/type_mat4x4.inl \
+  /usr/include/glm/detail/type_quat.hpp \
+  /usr/include/glm/detail/type_quat.inl \
+  /usr/include/glm/detail/type_vec1.hpp \
+  /usr/include/glm/detail/type_vec1.inl \
+  /usr/include/glm/detail/type_vec2.hpp \
+  /usr/include/glm/detail/type_vec2.inl \
+  /usr/include/glm/detail/type_vec3.hpp \
+  /usr/include/glm/detail/type_vec3.inl \
+  /usr/include/glm/detail/type_vec4.hpp \
+  /usr/include/glm/detail/type_vec4.inl \
+  /usr/include/glm/exponential.hpp \
+  /usr/include/glm/ext/matrix_clip_space.hpp \
+  /usr/include/glm/ext/matrix_clip_space.inl \
+  /usr/include/glm/ext/matrix_double2x2.hpp \
+  /usr/include/glm/ext/matrix_double2x2_precision.hpp \
+  /usr/include/glm/ext/matrix_double2x3.hpp \
+  /usr/include/glm/ext/matrix_double2x3_precision.hpp \
+  /usr/include/glm/ext/matrix_double2x4.hpp \
+  /usr/include/glm/ext/matrix_double2x4_precision.hpp \
+  /usr/include/glm/ext/matrix_double3x2.hpp \
+  /usr/include/glm/ext/matrix_double3x2_precision.hpp \
+  /usr/include/glm/ext/matrix_double3x3.hpp \
+  /usr/include/glm/ext/matrix_double3x3_precision.hpp \
+  /usr/include/glm/ext/matrix_double3x4.hpp \
+  /usr/include/glm/ext/matrix_double3x4_precision.hpp \
+  /usr/include/glm/ext/matrix_double4x2.hpp \
+  /usr/include/glm/ext/matrix_double4x2_precision.hpp \
+  /usr/include/glm/ext/matrix_double4x3.hpp \
+  /usr/include/glm/ext/matrix_double4x3_precision.hpp \
+  /usr/include/glm/ext/matrix_double4x4.hpp \
+  /usr/include/glm/ext/matrix_double4x4_precision.hpp \
+  /usr/include/glm/ext/matrix_float2x2.hpp \
+  /usr/include/glm/ext/matrix_float2x2_precision.hpp \
+  /usr/include/glm/ext/matrix_float2x3.hpp \
+  /usr/include/glm/ext/matrix_float2x3_precision.hpp \
+  /usr/include/glm/ext/matrix_float2x4.hpp \
+  /usr/include/glm/ext/matrix_float2x4_precision.hpp \
+  /usr/include/glm/ext/matrix_float3x2.hpp \
+  /usr/include/glm/ext/matrix_float3x2_precision.hpp \
+  /usr/include/glm/ext/matrix_float3x3.hpp \
+  /usr/include/glm/ext/matrix_float3x3_precision.hpp \
+  /usr/include/glm/ext/matrix_float3x4.hpp \
+  /usr/include/glm/ext/matrix_float3x4_precision.hpp \
+  /usr/include/glm/ext/matrix_float4x2.hpp \
+  /usr/include/glm/ext/matrix_float4x2_precision.hpp \
+  /usr/include/glm/ext/matrix_float4x3.hpp \
+  /usr/include/glm/ext/matrix_float4x3_precision.hpp \
+  /usr/include/glm/ext/matrix_float4x4.hpp \
+  /usr/include/glm/ext/matrix_float4x4_precision.hpp \
+  /usr/include/glm/ext/matrix_projection.hpp \
+  /usr/include/glm/ext/matrix_projection.inl \
+  /usr/include/glm/ext/matrix_transform.hpp \
+  /usr/include/glm/ext/matrix_transform.inl \
+  /usr/include/glm/ext/quaternion_common.hpp \
+  /usr/include/glm/ext/quaternion_common.inl \
+  /usr/include/glm/ext/quaternion_double.hpp \
+  /usr/include/glm/ext/quaternion_double_precision.hpp \
+  /usr/include/glm/ext/quaternion_float.hpp \
+  /usr/include/glm/ext/quaternion_float_precision.hpp \
+  /usr/include/glm/ext/quaternion_geometric.hpp \
+  /usr/include/glm/ext/quaternion_geometric.inl \
+  /usr/include/glm/ext/quaternion_relational.hpp \
+  /usr/include/glm/ext/quaternion_relational.inl \
+  /usr/include/glm/ext/quaternion_transform.hpp \
+  /usr/include/glm/ext/quaternion_transform.inl \
+  /usr/include/glm/ext/quaternion_trigonometric.hpp \
+  /usr/include/glm/ext/quaternion_trigonometric.inl \
+  /usr/include/glm/ext/scalar_constants.hpp \
+  /usr/include/glm/ext/scalar_constants.inl \
+  /usr/include/glm/ext/scalar_int_sized.hpp \
+  /usr/include/glm/ext/scalar_uint_sized.hpp \
+  /usr/include/glm/ext/vector_bool1.hpp \
+  /usr/include/glm/ext/vector_bool1_precision.hpp \
+  /usr/include/glm/ext/vector_bool2.hpp \
+  /usr/include/glm/ext/vector_bool2_precision.hpp \
+  /usr/include/glm/ext/vector_bool3.hpp \
+  /usr/include/glm/ext/vector_bool3_precision.hpp \
+  /usr/include/glm/ext/vector_bool4.hpp \
+  /usr/include/glm/ext/vector_bool4_precision.hpp \
+  /usr/include/glm/ext/vector_double1.hpp \
+  /usr/include/glm/ext/vector_double1_precision.hpp \
+  /usr/include/glm/ext/vector_double2.hpp \
+  /usr/include/glm/ext/vector_double2_precision.hpp \
+  /usr/include/glm/ext/vector_double3.hpp \
+  /usr/include/glm/ext/vector_double3_precision.hpp \
+  /usr/include/glm/ext/vector_double4.hpp \
+  /usr/include/glm/ext/vector_double4_precision.hpp \
+  /usr/include/glm/ext/vector_float1.hpp \
+  /usr/include/glm/ext/vector_float1_precision.hpp \
+  /usr/include/glm/ext/vector_float2.hpp \
+  /usr/include/glm/ext/vector_float2_precision.hpp \
+  /usr/include/glm/ext/vector_float3.hpp \
+  /usr/include/glm/ext/vector_float3_precision.hpp \
+  /usr/include/glm/ext/vector_float4.hpp \
+  /usr/include/glm/ext/vector_float4_precision.hpp \
+  /usr/include/glm/ext/vector_int1.hpp \
+  /usr/include/glm/ext/vector_int1_sized.hpp \
+  /usr/include/glm/ext/vector_int2.hpp \
+  /usr/include/glm/ext/vector_int2_sized.hpp \
+  /usr/include/glm/ext/vector_int3.hpp \
+  /usr/include/glm/ext/vector_int3_sized.hpp \
+  /usr/include/glm/ext/vector_int4.hpp \
+  /usr/include/glm/ext/vector_int4_sized.hpp \
+  /usr/include/glm/ext/vector_relational.hpp \
+  /usr/include/glm/ext/vector_relational.inl \
+  /usr/include/glm/ext/vector_uint1.hpp \
+  /usr/include/glm/ext/vector_uint1_sized.hpp \
+  /usr/include/glm/ext/vector_uint2.hpp \
+  /usr/include/glm/ext/vector_uint2_sized.hpp \
+  /usr/include/glm/ext/vector_uint3.hpp \
+  /usr/include/glm/ext/vector_uint3_sized.hpp \
+  /usr/include/glm/ext/vector_uint4.hpp \
+  /usr/include/glm/ext/vector_uint4_sized.hpp \
+  /usr/include/glm/fwd.hpp \
+  /usr/include/glm/geometric.hpp \
+  /usr/include/glm/glm.hpp \
+  /usr/include/glm/gtc/constants.hpp \
+  /usr/include/glm/gtc/constants.inl \
+  /usr/include/glm/gtc/epsilon.hpp \
+  /usr/include/glm/gtc/epsilon.inl \
+  /usr/include/glm/gtc/matrix_transform.hpp \
+  /usr/include/glm/gtc/matrix_transform.inl \
+  /usr/include/glm/gtc/quaternion.hpp \
+  /usr/include/glm/gtc/quaternion.inl \
+  /usr/include/glm/gtc/type_ptr.hpp \
+  /usr/include/glm/gtc/type_ptr.inl \
+  /usr/include/glm/gtc/vec1.hpp \
+  /usr/include/glm/integer.hpp \
+  /usr/include/glm/mat2x2.hpp \
+  /usr/include/glm/mat2x3.hpp \
+  /usr/include/glm/mat2x4.hpp \
+  /usr/include/glm/mat3x2.hpp \
+  /usr/include/glm/mat3x3.hpp \
+  /usr/include/glm/mat3x4.hpp \
+  /usr/include/glm/mat4x2.hpp \
+  /usr/include/glm/mat4x3.hpp \
+  /usr/include/glm/mat4x4.hpp \
+  /usr/include/glm/matrix.hpp \
+  /usr/include/glm/packing.hpp \
+  /usr/include/glm/simd/platform.h \
+  /usr/include/glm/trigonometric.hpp \
+  /usr/include/glm/vec2.hpp \
+  /usr/include/glm/vec3.hpp \
+  /usr/include/glm/vec4.hpp \
+  /usr/include/glm/vector_relational.hpp \
   /usr/include/libintl.h \
   /usr/include/limits.h \
   /usr/include/linux/errno.h \
@@ -1294,9 +1476,21 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/aarch64-linux-gnu/bits/errno.h \
   /usr/include/aarch64-linux-gnu/bits/floatn-common.h \
   /usr/include/aarch64-linux-gnu/bits/floatn.h \
+  /usr/include/aarch64-linux-gnu/bits/flt-eval-method.h \
+  /usr/include/aarch64-linux-gnu/bits/fp-fast.h \
+  /usr/include/aarch64-linux-gnu/bits/fp-logb.h \
+  /usr/include/aarch64-linux-gnu/bits/iscanonical.h \
   /usr/include/aarch64-linux-gnu/bits/libc-header-start.h \
+  /usr/include/aarch64-linux-gnu/bits/libm-simd-decl-stubs.h \
+  /usr/include/aarch64-linux-gnu/bits/local_lim.h \
   /usr/include/aarch64-linux-gnu/bits/locale.h \
   /usr/include/aarch64-linux-gnu/bits/long-double.h \
+  /usr/include/aarch64-linux-gnu/bits/math-vector.h \
+  /usr/include/aarch64-linux-gnu/bits/mathcalls-helper-functions.h \
+  /usr/include/aarch64-linux-gnu/bits/mathcalls-narrow.h \
+  /usr/include/aarch64-linux-gnu/bits/mathcalls.h \
+  /usr/include/aarch64-linux-gnu/bits/posix1_lim.h \
+  /usr/include/aarch64-linux-gnu/bits/posix2_lim.h \
   /usr/include/aarch64-linux-gnu/bits/pthread_stack_min-dynamic.h \
   /usr/include/aarch64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/aarch64-linux-gnu/bits/pthreadtypes.h \
@@ -1342,11 +1536,13 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/aarch64-linux-gnu/bits/types/wint_t.h \
   /usr/include/aarch64-linux-gnu/bits/typesizes.h \
   /usr/include/aarch64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/aarch64-linux-gnu/bits/uio_lim.h \
   /usr/include/aarch64-linux-gnu/bits/waitflags.h \
   /usr/include/aarch64-linux-gnu/bits/waitstatus.h \
   /usr/include/aarch64-linux-gnu/bits/wchar.h \
   /usr/include/aarch64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/aarch64-linux-gnu/bits/wordsize.h \
+  /usr/include/aarch64-linux-gnu/bits/xopen_lim.h \
   /usr/include/aarch64-linux-gnu/c++/13/bits/atomic_word.h \
   /usr/include/aarch64-linux-gnu/c++/13/bits/c++allocator.h \
   /usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h \
@@ -1367,6 +1563,7 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
+  /usr/include/assert.h \
   /usr/include/c++/13/backward/binders.h \
   /usr/include/c++/13/bit \
   /usr/include/c++/13/bits/alloc_traits.h \
@@ -1408,6 +1605,7 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/c++/13/bits/range_access.h \
   /usr/include/c++/13/bits/refwrap.h \
   /usr/include/c++/13/bits/requires_hosted.h \
+  /usr/include/c++/13/bits/specfun.h \
   /usr/include/c++/13/bits/std_abs.h \
   /usr/include/c++/13/bits/stl_algobase.h \
   /usr/include/c++/13/bits/stl_construct.h \
@@ -1423,13 +1621,18 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/c++/13/bits/uses_allocator.h \
   /usr/include/c++/13/bits/uses_allocator_args.h \
   /usr/include/c++/13/bits/utility.h \
+  /usr/include/c++/13/cassert \
   /usr/include/c++/13/cctype \
   /usr/include/c++/13/cerrno \
+  /usr/include/c++/13/cfloat \
+  /usr/include/c++/13/climits \
   /usr/include/c++/13/clocale \
+  /usr/include/c++/13/cmath \
   /usr/include/c++/13/cstddef \
   /usr/include/c++/13/cstdint \
   /usr/include/c++/13/cstdio \
   /usr/include/c++/13/cstdlib \
+  /usr/include/c++/13/cstring \
   /usr/include/c++/13/cwchar \
   /usr/include/c++/13/cwctype \
   /usr/include/c++/13/debug/assertions.h \
@@ -1445,6 +1648,7 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/c++/13/iosfwd \
   /usr/include/c++/13/iostream \
   /usr/include/c++/13/istream \
+  /usr/include/c++/13/limits \
   /usr/include/c++/13/new \
   /usr/include/c++/13/ostream \
   /usr/include/c++/13/pstl/pstl_config.h \
@@ -1453,6 +1657,18 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/c++/13/string \
   /usr/include/c++/13/string_view \
   /usr/include/c++/13/system_error \
+  /usr/include/c++/13/tr1/bessel_function.tcc \
+  /usr/include/c++/13/tr1/beta_function.tcc \
+  /usr/include/c++/13/tr1/ell_integral.tcc \
+  /usr/include/c++/13/tr1/exp_integral.tcc \
+  /usr/include/c++/13/tr1/gamma.tcc \
+  /usr/include/c++/13/tr1/hypergeometric.tcc \
+  /usr/include/c++/13/tr1/legendre_function.tcc \
+  /usr/include/c++/13/tr1/modified_bessel_func.tcc \
+  /usr/include/c++/13/tr1/poly_hermite.tcc \
+  /usr/include/c++/13/tr1/poly_laguerre.tcc \
+  /usr/include/c++/13/tr1/riemann_zeta.tcc \
+  /usr/include/c++/13/tr1/special_function_util.h \
   /usr/include/c++/13/tuple \
   /usr/include/c++/13/type_traits \
   /usr/include/c++/13/typeinfo \
@@ -1461,986 +1677,1539 @@ CMakeFiles/image_filter.dir/src/opengl_renderer.cpp.o: /home/mirafra/cuda/P-23-R
   /usr/include/errno.h \
   /usr/include/features-time64.h \
   /usr/include/features.h \
+  /usr/include/glm/common.hpp \
+  /usr/include/glm/detail/_fixes.hpp \
+  /usr/include/glm/detail/_vectorize.hpp \
+  /usr/include/glm/detail/compute_common.hpp \
+  /usr/include/glm/detail/compute_vector_relational.hpp \
+  /usr/include/glm/detail/func_common.inl \
+  /usr/include/glm/detail/func_exponential.inl \
+  /usr/include/glm/detail/func_geometric.inl \
+  /usr/include/glm/detail/func_integer.inl \
+  /usr/include/glm/detail/func_matrix.inl \
+  /usr/include/glm/detail/func_packing.inl \
+  /usr/include/glm/detail/func_trigonometric.inl \
+  /usr/include/glm/detail/func_vector_relational.inl \
+  /usr/include/glm/detail/qualifier.hpp \
+  /usr/include/glm/detail/setup.hpp \
+  /usr/include/glm/detail/type_float.hpp \
+  /usr/include/glm/detail/type_half.hpp \
+  /usr/include/glm/detail/type_half.inl \
+  /usr/include/glm/detail/type_mat2x2.hpp \
+  /usr/include/glm/detail/type_mat2x2.inl \
+  /usr/include/glm/detail/type_mat2x3.hpp \
+  /usr/include/glm/detail/type_mat2x3.inl \
+  /usr/include/glm/detail/type_mat2x4.hpp \
+  /usr/include/glm/detail/type_mat2x4.inl \
+  /usr/include/glm/detail/type_mat3x2.hpp \
+  /usr/include/glm/detail/type_mat3x2.inl \
+  /usr/include/glm/detail/type_mat3x3.hpp \
+  /usr/include/glm/detail/type_mat3x3.inl \
+  /usr/include/glm/detail/type_mat3x4.hpp \
+  /usr/include/glm/detail/type_mat3x4.inl \
+  /usr/include/glm/detail/type_mat4x2.hpp \
+  /usr/include/glm/detail/type_mat4x2.inl \
+  /usr/include/glm/detail/type_mat4x3.hpp \
+  /usr/include/glm/detail/type_mat4x3.inl \
+  /usr/include/glm/detail/type_mat4x4.hpp \
+  /usr/include/glm/detail/type_mat4x4.inl \
+  /usr/include/glm/detail/type_quat.hpp \
+  /usr/include/glm/detail/type_quat.inl \
+  /usr/include/glm/detail/type_vec1.hpp \
+  /usr/include/glm/detail/type_vec1.inl \
+  /usr/include/glm/detail/type_vec2.hpp \
+  /usr/include/glm/detail/type_vec2.inl \
+  /usr/include/glm/detail/type_vec3.hpp \
+  /usr/include/glm/detail/type_vec3.inl \
+  /usr/include/glm/detail/type_vec4.hpp \
+  /usr/include/glm/detail/type_vec4.inl \
+  /usr/include/glm/exponential.hpp \
+  /usr/include/glm/ext/matrix_clip_space.hpp \
+  /usr/include/glm/ext/matrix_clip_space.inl \
+  /usr/include/glm/ext/matrix_double2x2.hpp \
+  /usr/include/glm/ext/matrix_double2x2_precision.hpp \
+  /usr/include/glm/ext/matrix_double2x3.hpp \
+  /usr/include/glm/ext/matrix_double2x3_precision.hpp \
+  /usr/include/glm/ext/matrix_double2x4.hpp \
+  /usr/include/glm/ext/matrix_double2x4_precision.hpp \
+  /usr/include/glm/ext/matrix_double3x2.hpp \
+  /usr/include/glm/ext/matrix_double3x2_precision.hpp \
+  /usr/include/glm/ext/matrix_double3x3.hpp \
+  /usr/include/glm/ext/matrix_double3x3_precision.hpp \
+  /usr/include/glm/ext/matrix_double3x4.hpp \
+  /usr/include/glm/ext/matrix_double3x4_precision.hpp \
+  /usr/include/glm/ext/matrix_double4x2.hpp \
+  /usr/include/glm/ext/matrix_double4x2_precision.hpp \
+  /usr/include/glm/ext/matrix_double4x3.hpp \
+  /usr/include/glm/ext/matrix_double4x3_precision.hpp \
+  /usr/include/glm/ext/matrix_double4x4.hpp \
+  /usr/include/glm/ext/matrix_double4x4_precision.hpp \
+  /usr/include/glm/ext/matrix_float2x2.hpp \
+  /usr/include/glm/ext/matrix_float2x2_precision.hpp \
+  /usr/include/glm/ext/matrix_float2x3.hpp \
+  /usr/include/glm/ext/matrix_float2x3_precision.hpp \
+  /usr/include/glm/ext/matrix_float2x4.hpp \
+  /usr/include/glm/ext/matrix_float2x4_precision.hpp \
+  /usr/include/glm/ext/matrix_float3x2.hpp \
+  /usr/include/glm/ext/matrix_float3x2_precision.hpp \
+  /usr/include/glm/ext/matrix_float3x3.hpp \
+  /usr/include/glm/ext/matrix_float3x3_precision.hpp \
+  /usr/include/glm/ext/matrix_float3x4.hpp \
+  /usr/include/glm/ext/matrix_float3x4_precision.hpp \
+  /usr/include/glm/ext/matrix_float4x2.hpp \
+  /usr/include/glm/ext/matrix_float4x2_precision.hpp \
+  /usr/include/glm/ext/matrix_float4x3.hpp \
+  /usr/include/glm/ext/matrix_float4x3_precision.hpp \
+  /usr/include/glm/ext/matrix_float4x4.hpp \
+  /usr/include/glm/ext/matrix_float4x4_precision.hpp \
+  /usr/include/glm/ext/matrix_projection.hpp \
+  /usr/include/glm/ext/matrix_projection.inl \
+  /usr/include/glm/ext/matrix_transform.hpp \
+  /usr/include/glm/ext/matrix_transform.inl \
+  /usr/include/glm/ext/quaternion_common.hpp \
+  /usr/include/glm/ext/quaternion_common.inl \
+  /usr/include/glm/ext/quaternion_double.hpp \
+  /usr/include/glm/ext/quaternion_double_precision.hpp \
+  /usr/include/glm/ext/quaternion_float.hpp \
+  /usr/include/glm/ext/quaternion_float_precision.hpp \
+  /usr/include/glm/ext/quaternion_geometric.hpp \
+  /usr/include/glm/ext/quaternion_geometric.inl \
+  /usr/include/glm/ext/quaternion_relational.hpp \
+  /usr/include/glm/ext/quaternion_relational.inl \
+  /usr/include/glm/ext/quaternion_transform.hpp \
+  /usr/include/glm/ext/quaternion_transform.inl \
+  /usr/include/glm/ext/quaternion_trigonometric.hpp \
+  /usr/include/glm/ext/quaternion_trigonometric.inl \
+  /usr/include/glm/ext/scalar_constants.hpp \
+  /usr/include/glm/ext/scalar_constants.inl \
+  /usr/include/glm/ext/scalar_int_sized.hpp \
+  /usr/include/glm/ext/scalar_uint_sized.hpp \
+  /usr/include/glm/ext/vector_bool1.hpp \
+  /usr/include/glm/ext/vector_bool1_precision.hpp \
+  /usr/include/glm/ext/vector_bool2.hpp \
+  /usr/include/glm/ext/vector_bool2_precision.hpp \
+  /usr/include/glm/ext/vector_bool3.hpp \
+  /usr/include/glm/ext/vector_bool3_precision.hpp \
+  /usr/include/glm/ext/vector_bool4.hpp \
+  /usr/include/glm/ext/vector_bool4_precision.hpp \
+  /usr/include/glm/ext/vector_double1.hpp \
+  /usr/include/glm/ext/vector_double1_precision.hpp \
+  /usr/include/glm/ext/vector_double2.hpp \
+  /usr/include/glm/ext/vector_double2_precision.hpp \
+  /usr/include/glm/ext/vector_double3.hpp \
+  /usr/include/glm/ext/vector_double3_precision.hpp \
+  /usr/include/glm/ext/vector_double4.hpp \
+  /usr/include/glm/ext/vector_double4_precision.hpp \
+  /usr/include/glm/ext/vector_float1.hpp \
+  /usr/include/glm/ext/vector_float1_precision.hpp \
+  /usr/include/glm/ext/vector_float2.hpp \
+  /usr/include/glm/ext/vector_float2_precision.hpp \
+  /usr/include/glm/ext/vector_float3.hpp \
+  /usr/include/glm/ext/vector_float3_precision.hpp \
+  /usr/include/glm/ext/vector_float4.hpp \
+  /usr/include/glm/ext/vector_float4_precision.hpp \
+  /usr/include/glm/ext/vector_int1.hpp \
+  /usr/include/glm/ext/vector_int1_sized.hpp \
+  /usr/include/glm/ext/vector_int2.hpp \
+  /usr/include/glm/ext/vector_int2_sized.hpp \
+  /usr/include/glm/ext/vector_int3.hpp \
+  /usr/include/glm/ext/vector_int3_sized.hpp \
+  /usr/include/glm/ext/vector_int4.hpp \
+  /usr/include/glm/ext/vector_int4_sized.hpp \
+  /usr/include/glm/ext/vector_relational.hpp \
+  /usr/include/glm/ext/vector_relational.inl \
+  /usr/include/glm/ext/vector_uint1.hpp \
+  /usr/include/glm/ext/vector_uint1_sized.hpp \
+  /usr/include/glm/ext/vector_uint2.hpp \
+  /usr/include/glm/ext/vector_uint2_sized.hpp \
+  /usr/include/glm/ext/vector_uint3.hpp \
+  /usr/include/glm/ext/vector_uint3_sized.hpp \
+  /usr/include/glm/ext/vector_uint4.hpp \
+  /usr/include/glm/ext/vector_uint4_sized.hpp \
+  /usr/include/glm/fwd.hpp \
+  /usr/include/glm/geometric.hpp \
+  /usr/include/glm/glm.hpp \
+  /usr/include/glm/gtc/constants.hpp \
+  /usr/include/glm/gtc/constants.inl \
+  /usr/include/glm/gtc/epsilon.hpp \
+  /usr/include/glm/gtc/epsilon.inl \
+  /usr/include/glm/gtc/matrix_transform.hpp \
+  /usr/include/glm/gtc/matrix_transform.inl \
+  /usr/include/glm/gtc/quaternion.hpp \
+  /usr/include/glm/gtc/quaternion.inl \
+  /usr/include/glm/gtc/type_ptr.hpp \
+  /usr/include/glm/gtc/type_ptr.inl \
+  /usr/include/glm/gtc/vec1.hpp \
+  /usr/include/glm/integer.hpp \
+  /usr/include/glm/mat2x2.hpp \
+  /usr/include/glm/mat2x3.hpp \
+  /usr/include/glm/mat2x4.hpp \
+  /usr/include/glm/mat3x2.hpp \
+  /usr/include/glm/mat3x3.hpp \
+  /usr/include/glm/mat3x4.hpp \
+  /usr/include/glm/mat4x2.hpp \
+  /usr/include/glm/mat4x3.hpp \
+  /usr/include/glm/mat4x4.hpp \
+  /usr/include/glm/matrix.hpp \
+  /usr/include/glm/packing.hpp \
+  /usr/include/glm/simd/platform.h \
+  /usr/include/glm/trigonometric.hpp \
+  /usr/include/glm/vec2.hpp \
+  /usr/include/glm/vec3.hpp \
+  /usr/include/glm/vec4.hpp \
+  /usr/include/glm/vector_relational.hpp \
+  /usr/include/limits.h \
   /usr/include/linux/errno.h \
+  /usr/include/linux/limits.h \
   /usr/include/locale.h \
+  /usr/include/math.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
   /usr/include/time.h \
   /usr/include/wchar.h \
   /usr/include/wctype.h \
+  /usr/lib/gcc/aarch64-linux-gnu/13/include/float.h \
+  /usr/lib/gcc/aarch64-linux-gnu/13/include/limits.h \
   /usr/lib/gcc/aarch64-linux-gnu/13/include/stdarg.h \
   /usr/lib/gcc/aarch64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/aarch64-linux-gnu/13/include/stdint.h
+  /usr/lib/gcc/aarch64-linux-gnu/13/include/stdint.h \
+  /usr/lib/gcc/aarch64-linux-gnu/13/include/syslimits.h
 
 
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/opengl_renderer.h:
+/usr/include/glm/vec4.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/cuda_gl_interop.h:
+/usr/include/glm/vec3.hpp:
 
-/usr/include/GL/glu.h:
+/usr/include/glm/vec2.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/texture_indirect_functions.h:
+/usr/include/glm/packing.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/surface_types.h:
+/usr/include/glm/mat4x4.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/surface_indirect_functions.h:
+/usr/include/glm/mat4x2.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_61_intrinsics.hpp:
+/usr/include/glm/mat3x2.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_61_intrinsics.h:
+/usr/include/glm/mat2x3.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_35_intrinsics.h:
+/usr/include/glm/gtc/vec1.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_32_intrinsics.h:
+/usr/include/glm/gtc/type_ptr.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_32_atomic_functions.hpp:
+/usr/include/glm/gtc/quaternion.inl:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_32_atomic_functions.h:
+/usr/include/glm/gtc/matrix_transform.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_30_intrinsics.hpp:
+/usr/include/glm/gtc/epsilon.inl:
 
-/usr/local/cuda/targets/sbsa-linux/include/device_types.h:
+/usr/include/glm/gtc/epsilon.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/device_atomic_functions.hpp:
+/usr/include/glm/geometric.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/cuda_runtime_api.h:
+/usr/include/glm/fwd.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/cuda_device_runtime_api.h:
+/usr/include/glm/ext/vector_uint4_sized.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_90_rt.hpp:
+/usr/include/glm/ext/vector_uint3.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_80_rt.hpp:
+/usr/include/glm/ext/vector_uint2.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/host_defines.h:
+/usr/include/glm/ext/vector_uint1.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_20_intrinsics.h:
+/usr/include/glm/ext/vector_relational.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/device_functions.h:
+/usr/include/glm/ext/vector_int3_sized.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/device_double_functions.h:
+/usr/include/glm/ext/vector_int3.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/math_functions.h:
+/usr/include/glm/ext/vector_int1.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/builtin_types.h:
+/usr/include/glm/ext/vector_float4_precision.hpp:
 
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/cuda_image_processor.h:
+/usr/include/glm/ext/vector_uint2_sized.hpp:
 
-/usr/lib/gcc/aarch64-linux-gnu/13/include/stddef.h:
+/usr/include/glm/ext/vector_float4.hpp:
 
-/usr/lib/gcc/aarch64-linux-gnu/13/include/limits.h:
+/usr/include/glm/ext/vector_float3_precision.hpp:
 
-/usr/include/stdlib.h:
+/usr/include/glm/ext/vector_float3.hpp:
 
-/usr/include/stdc-predef.h:
+/usr/include/glm/ext/vector_float2_precision.hpp:
 
-/usr/include/wctype.h:
+/usr/include/glm/ext/vector_float2.hpp:
 
-/usr/include/sched.h:
+/usr/include/glm/ext/vector_float1_precision.hpp:
 
-/usr/include/pthread.h:
+/usr/include/glm/ext/vector_double4_precision.hpp:
 
-/usr/include/opencv4/opencv2/videoio.hpp:
+/usr/include/glm/ext/vector_double3.hpp:
 
-/usr/include/opencv4/opencv2/video/background_segm.hpp:
+/usr/include/glm/ext/vector_double2_precision.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/warpers_inl.hpp:
+/usr/include/glm/ext/vector_double1.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/warpers.hpp:
+/usr/include/glm/ext/vector_bool4_precision.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/util_inl.hpp:
+/usr/include/glm/ext/vector_bool3.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/seam_finders.hpp:
+/usr/include/glm/ext/vector_bool1_precision.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/camera.hpp:
+/usr/include/glm/ext/vector_bool1.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/blenders.hpp:
+/usr/include/glm/ext/scalar_uint_sized.hpp:
 
-/usr/include/opencv4/opencv2/opencv_modules.hpp:
+/usr/include/glm/ext/scalar_int_sized.hpp:
 
-/usr/include/opencv4/opencv2/opencv.hpp:
+/usr/include/glm/ext/vector_uint3_sized.hpp:
 
-/usr/include/opencv4/opencv2/objdetect/graphical_code_detector.hpp:
+/usr/include/glm/ext/scalar_constants.inl:
 
-/usr/include/opencv4/opencv2/objdetect/barcode.hpp:
+/usr/include/glm/ext/scalar_constants.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/device_double_functions.hpp:
+/usr/include/glm/ext/quaternion_relational.inl:
 
-/usr/include/opencv4/opencv2/ml/ml.inl.hpp:
+/usr/include/glm/ext/quaternion_relational.hpp:
 
-/usr/include/opencv4/opencv2/ml.hpp:
+/usr/include/glm/ext/quaternion_geometric.inl:
 
-/usr/local/cuda/targets/sbsa-linux/include/sm_35_atomic_functions.h:
+/usr/include/glm/ext/quaternion_float.hpp:
 
-/usr/include/opencv4/opencv2/imgproc/segmentation.hpp:
+/usr/include/glm/ext/quaternion_double_precision.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/device_launch_parameters.h:
+/usr/include/glm/ext/quaternion_double.hpp:
 
-/usr/include/opencv4/opencv2/imgcodecs.hpp:
+/usr/include/glm/ext/quaternion_common.inl:
 
-/usr/include/opencv4/opencv2/highgui.hpp:
+/usr/include/glm/ext/quaternion_common.hpp:
 
-/usr/include/opencv4/opencv2/flann/timer.h:
+/usr/include/glm/ext/matrix_transform.inl:
 
-/usr/include/opencv4/opencv2/flann/sampling.h:
+/usr/include/glm/ext/matrix_transform.hpp:
 
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/cuda_opengl_interop.cpp:
+/usr/include/glm/ext/matrix_projection.inl:
 
-/usr/include/opencv4/opencv2/flann/result_set.h:
+/usr/include/glm/ext/matrix_projection.hpp:
 
-/usr/include/opencv4/opencv2/flann/params.h:
+/usr/include/glm/ext/matrix_float4x2_precision.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/device_atomic_functions.h:
+/usr/include/glm/ext/matrix_float3x4_precision.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_80_rt.h:
+/usr/include/glm/ext/matrix_float3x4.hpp:
 
-/usr/include/opencv4/opencv2/flann/nn_index.h:
+/usr/include/glm/ext/quaternion_transform.hpp:
 
-/usr/local/cuda/targets/sbsa-linux/include/vector_types.h:
+/usr/include/glm/ext/matrix_float3x2_precision.hpp:
 
-/usr/include/opencv4/opencv2/stitching/detail/util.hpp:
+/usr/include/glm/ext/vector_bool4.hpp:
 
-/usr/include/opencv4/opencv2/flann/lsh_index.h:
+/usr/include/glm/ext/matrix_float3x2.hpp:
 
-/usr/include/opencv4/opencv2/flann/kdtree_index.h:
+/usr/include/glm/ext/matrix_float2x3_precision.hpp:
 
-/usr/include/opencv4/opencv2/flann/matrix.h:
+/usr/include/glm/ext/matrix_float2x3.hpp:
 
-/usr/include/opencv4/opencv2/flann/index_testing.h:
+/usr/include/glm/ext/matrix_float2x2.hpp:
 
-/usr/include/opencv4/opencv2/flann/hierarchical_clustering_index.h:
+/usr/include/glm/ext/matrix_double4x4_precision.hpp:
 
-/usr/include/opencv4/opencv2/flann/dynamic_bitset.h:
+/usr/include/glm/ext/matrix_double4x3.hpp:
 
-/usr/include/opencv4/opencv2/flann/dist.h:
+/usr/include/glm/ext/matrix_double4x2.hpp:
 
-/usr/include/opencv4/opencv2/flann/composite_index.h:
+/usr/include/glm/ext/matrix_double3x4_precision.hpp:
 
-/usr/include/opencv4/opencv2/flann/all_indices.h:
+/usr/include/glm/ext/matrix_double3x4.hpp:
 
-/usr/include/opencv4/opencv2/flann.hpp:
-
-/usr/include/opencv4/opencv2/features2d.hpp:
-
-/usr/include/GL/glew.h:
-
-/usr/include/opencv4/opencv2/dnn/version.hpp:
-
-/usr/include/opencv4/opencv2/dnn/dnn.inl.hpp:
-
-/usr/include/string.h:
-
-/usr/include/opencv4/opencv2/dnn/dict.hpp:
-
-/usr/include/opencv4/opencv2/dnn.hpp:
-
-/usr/include/opencv4/opencv2/core/version.hpp:
-
-/usr/include/opencv4/opencv2/core/utility.hpp:
-
-/usr/include/opencv4/opencv2/core/types.hpp:
-
-/usr/include/opencv4/opencv2/core/traits.hpp:
-
-/usr/include/opencv4/opencv2/core/saturate.hpp:
-
-/usr/include/opencv4/opencv2/flann/kmeans_index.h:
-
-/usr/include/opencv4/opencv2/core/persistence.hpp:
-
-/usr/include/opencv4/opencv2/stitching/detail/motion_estimators.hpp:
-
-/usr/include/opencv4/opencv2/core/ovx.hpp:
-
-/usr/local/cuda/targets/sbsa-linux/include/cuda_runtime.h:
-
-/usr/include/opencv4/opencv2/video/tracking.hpp:
-
-/usr/include/opencv4/opencv2/core/operations.hpp:
-
-/usr/include/opencv4/opencv2/core/neon_utils.hpp:
-
-/usr/include/opencv4/opencv2/core/matx.hpp:
-
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/main.cpp:
-
-/usr/include/opencv4/opencv2/core/mat.inl.hpp:
-
-/usr/include/opencv4/opencv2/core/hal/interface.h:
-
-/usr/include/opencv4/opencv2/core/fast_math.hpp:
-
-/usr/include/opencv4/opencv2/core/check.hpp:
-
-/usr/include/opencv4/opencv2/objdetect/charuco_detector.hpp:
-
-/usr/include/opencv4/opencv2/core/bufferpool.hpp:
-
-/usr/include/opencv4/opencv2/core/base.hpp:
-
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/cuda_opengl_interop.h:
-
-/usr/include/opencv4/opencv2/core/async.hpp:
-
-/usr/include/opencv4/opencv2/calib3d.hpp:
-
-/usr/include/math.h:
-
-/usr/include/opencv4/opencv2/stitching/detail/exposure_compensate.hpp:
-
-/usr/include/libintl.h:
-
-/usr/include/features.h:
-
-/usr/include/features-time64.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/texture_types.h:
-
-/usr/include/errno.h:
-
-/usr/include/stdint.h:
-
-/usr/include/opencv4/opencv2/photo.hpp:
-
-/usr/include/endian.h:
-
-/usr/include/ctype.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/channel_descriptor.h:
-
-/usr/include/c++/13/typeinfo:
-
-/usr/local/cuda/targets/sbsa-linux/include/library_types.h:
-
-/usr/include/c++/13/type_traits:
-
-/usr/include/c++/13/tr1/special_function_util.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/vector_functions.hpp:
-
-/usr/include/opencv4/opencv2/flann/linear_index.h:
-
-/usr/include/c++/13/tr1/riemann_zeta.tcc:
-
-/usr/include/c++/13/tr1/poly_laguerre.tcc:
-
-/usr/include/opencv4/opencv2/flann/allocator.h:
-
-/usr/include/c++/13/tr1/poly_hermite.tcc:
-
-/usr/include/c++/13/tr1/modified_bessel_func.tcc:
-
-/usr/include/c++/13/tr1/legendre_function.tcc:
-
-/usr/include/opencv4/opencv2/flann/heap.h:
-
-/usr/include/c++/13/tr1/exp_integral.tcc:
-
-/usr/include/c++/13/tr1/ell_integral.tcc:
-
-/usr/include/opencv4/opencv2/objdetect.hpp:
-
-/usr/include/c++/13/tr1/beta_function.tcc:
-
-/usr/include/c++/13/string:
-
-/usr/include/c++/13/stdlib.h:
-
-/usr/include/c++/13/stdexcept:
-
-/usr/include/c++/13/sstream:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_70_rt.hpp:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/syslimits.h:
-
-/usr/include/c++/13/bits/enable_special_members.h:
-
-/usr/include/opencv4/opencv2/core/vsx_utils.hpp:
-
-/usr/include/c++/13/bits/deque.tcc:
-
-/usr/include/c++/13/bits/cxxabi_init_exception.h:
-
-/usr/include/opencv4/opencv2/flann/flann_base.hpp:
-
-/usr/include/aarch64-linux-gnu/bits/timex.h:
-
-/usr/include/c++/13/bits/cpp_type_traits.h:
-
-/usr/include/opencv4/opencv2/dnn/utils/inference_engine.hpp:
-
-/usr/include/c++/13/bits/chrono.h:
-
-/usr/include/c++/13/bits/basic_string.h:
-
-/usr/include/c++/13/bits/basic_ios.h:
-
-/usr/include/c++/13/bits/concept_check.h:
-
-/usr/include/c++/13/bits/alloc_traits.h:
-
-/usr/include/c++/13/bits/atomic_base.h:
-
-/usr/include/aarch64-linux-gnu/bits/select.h:
-
-/usr/include/opencv4/opencv2/core.hpp:
-
-/usr/include/c++/13/bits/uses_allocator_args.h:
-
-/usr/include/opencv4/opencv2/core/cv_cpu_dispatch.h:
-
-/usr/include/c++/13/clocale:
-
-/usr/include/asm-generic/errno.h:
-
-/usr/include/c++/13/bits/basic_string.tcc:
-
-/usr/include/opencv4/opencv2/objdetect/aruco_dictionary.hpp:
-
-/usr/include/opencv4/opencv2/objdetect/aruco_detector.hpp:
-
-/usr/include/opencv4/opencv2/flann/kdtree_single_index.h:
-
-/usr/include/c++/13/bits/allocated_ptr.h:
-
-/usr/include/c++/13/bit:
-
-/usr/include/alloca.h:
-
-/usr/include/aarch64-linux-gnu/bits/time64.h:
-
-/usr/include/aarch64-linux-gnu/sys/types.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_70_rt.h:
-
-/usr/include/aarch64-linux-gnu/sys/single_threaded.h:
-
-/usr/include/opencv4/opencv2/core/optim.hpp:
-
-/usr/include/c++/13/backward/auto_ptr.h:
-
-/usr/include/c++/13/backward/binders.h:
-
-/usr/include/opencv4/opencv2/flann/lsh_table.h:
-
-/usr/include/c++/13/tr1/gamma.tcc:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/time_members.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/host_config.h:
-
-/usr/include/aarch64-linux-gnu/asm/errno.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/math_functions.hpp:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/atomic_word.h:
-
-/usr/include/limits.h:
-
-/usr/include/c++/13/tr1/bessel_function.tcc:
-
-/usr/include/c++/13/initializer_list:
-
-/usr/local/cuda/targets/sbsa-linux/include/driver_types.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/__fpos64_t.h:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/ctype_inline.h:
-
-/usr/include/opencv4/opencv2/stitching/detail/matchers.hpp:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/ctype_base.h:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/cpu_defines.h:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:
-
-/usr/include/c++/13/bits/stl_iterator_base_funcs.h:
-
-/usr/include/asm-generic/errno-base.h:
-
-/usr/include/time.h:
-
-/usr/include/opencv4/opencv2/core/cuda.hpp:
-
-/usr/include/aarch64-linux-gnu/bits/wctype-wchar.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct_FILE.h:
-
-/usr/include/opencv4/opencv2/flann/defines.h:
-
-/usr/include/aarch64-linux-gnu/bits/waitstatus.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_20_intrinsics.hpp:
-
-/usr/include/c++/13/bits/locale_facets_nonio.h:
-
-/usr/include/opencv4/opencv2/imgproc.hpp:
-
-/usr/include/opencv4/opencv2/flann/config.h:
-
-/usr/include/aarch64-linux-gnu/bits/wchar.h:
-
-/usr/include/c++/13/bits/shared_ptr.h:
-
-/usr/include/c++/13/bits/std_mutex.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_100_rt.h:
-
-/usr/include/opencv4/opencv2/core/cvstd_wrapper.hpp:
-
-/usr/include/c++/13/bits/stl_construct.h:
-
-/usr/include/c++/13/bits/align.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_32_intrinsics.hpp:
-
-/usr/include/aarch64-linux-gnu/bits/uintn-identity.h:
-
-/usr/include/c++/13/bits/unique_ptr.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_90_rt.h:
-
-/usr/include/aarch64-linux-gnu/bits/typesizes.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct_timespec.h:
-
-/usr/include/c++/13/bits/hashtable_policy.h:
-
-/usr/include/c++/13/tr1/hypergeometric.tcc:
-
-/usr/include/c++/13/bits/range_access.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/time_t.h:
-
-/usr/include/opencv4/opencv2/objdetect/face.hpp:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_20_atomic_functions.h:
-
-/usr/include/aarch64-linux-gnu/bits/iscanonical.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct_timeval.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct_sched_param.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h:
-
-/usr/include/c++/13/bits/vector.tcc:
-
-/usr/include/c++/13/algorithm:
-
-/usr/include/aarch64-linux-gnu/bits/mathcalls-helper-functions.h:
-
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/cuda_image_processor.cu:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/messages_members.h:
-
-/usr/include/aarch64-linux-gnu/bits/stdint-least.h:
-
-/usr/include/aarch64-linux-gnu/gnu/stubs.h:
-
-/usr/include/aarch64-linux-gnu/bits/math-vector.h:
-
-/usr/include/aarch64-linux-gnu/bits/thread-shared-types.h:
-
-/usr/include/opencv4/opencv2/flann/ground_truth.h:
-
-/usr/include/c++/13/bits/stl_algo.h:
-
-/usr/include/c++/13/cstddef:
-
-/usr/include/aarch64-linux-gnu/bits/mathcalls-narrow.h:
-
-/usr/include/c++/13/mutex:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/cudacc_ext.h:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/c++locale.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/sm_100_rt.hpp:
-
-/usr/include/opencv4/opencv2/stitching/warpers.hpp:
-
-/usr/include/opencv4/opencv2/stitching.hpp:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/c++allocator.h:
-
-/usr/include/aarch64-linux-gnu/bits/stdio_lim.h:
-
-/usr/include/locale.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/wint_t.h:
-
-/usr/include/aarch64-linux-gnu/bits/flt-eval-method.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/common_functions.h:
-
-/usr/include/c++/13/bits/invoke.h:
-
-/usr/include/opencv4/opencv2/flann/autotuned_index.h:
-
-/usr/include/c++/13/bits/charconv.h:
-
-/usr/include/c++/13/bits/stl_pair.h:
-
-/usr/include/c++/13/cstdio:
-
-/usr/include/aarch64-linux-gnu/bits/types/cookie_io_functions_t.h:
-
-/usr/include/c++/13/queue:
-
-/usr/include/aarch64-linux-gnu/bits/pthreadtypes-arch.h:
-
-/usr/include/c++/13/bits/locale_facets.h:
-
-/usr/include/aarch64-linux-gnu/bits/sched.h:
-
-/usr/include/aarch64-linux-gnu/bits/struct_rwlock.h:
-
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/camera_capture.h:
-
-/usr/include/c++/13/array:
-
-/usr/include/aarch64-linux-gnu/bits/types/error_t.h:
-
-/usr/include/aarch64-linux-gnu/bits/atomic_wide_counter.h:
-
-/usr/include/aarch64-linux-gnu/bits/byteswap.h:
-
-/usr/include/aarch64-linux-gnu/bits/pthread_stack_min-dynamic.h:
-
-/usr/include/c++/13/bits/algorithmfwd.h:
-
-/usr/include/c++/13/cwchar:
-
-/usr/include/aarch64-linux-gnu/bits/types/timer_t.h:
-
-/usr/include/aarch64-linux-gnu/bits/errno.h:
-
-/usr/include/opencv4/opencv2/core/cvstd.inl.hpp:
-
-/usr/include/aarch64-linux-gnu/bits/mathcalls.h:
-
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/camera_capture.cpp:
-
-/usr/include/opencv4/opencv2/dnn/dnn.hpp:
-
-/usr/include/c++/13/cctype:
-
-/usr/include/c++/13/ext/atomicity.h:
-
-/usr/include/aarch64-linux-gnu/bits/floatn.h:
-
-/usr/include/c++/13/bits/move.h:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/stdarg.h:
-
-/usr/include/c++/13/bits/exception.h:
-
-/usr/include/opencv4/opencv2/flann/any.h:
-
-/usr/include/aarch64-linux-gnu/bits/floatn-common.h:
-
-/usr/include/aarch64-linux-gnu/bits/pthreadtypes.h:
-
-/usr/include/c++/13/cstring:
-
-/usr/include/aarch64-linux-gnu/bits/endianness.h:
-
-/usr/include/aarch64-linux-gnu/bits/local_lim.h:
-
-/usr/include/c++/13/bits/quoted_string.h:
-
-/usr/include/aarch64-linux-gnu/bits/libm-simd-decl-stubs.h:
-
-/usr/include/c++/13/bits/unordered_map.h:
-
-/usr/include/aarch64-linux-gnu/bits/libc-header-start.h:
-
-/usr/include/opencv4/opencv2/flann/miniflann.hpp:
-
-/usr/include/c++/13/vector:
-
-/usr/include/aarch64-linux-gnu/bits/posix1_lim.h:
-
-/usr/include/aarch64-linux-gnu/bits/long-double.h:
-
-/usr/include/c++/13/complex:
-
-/usr/include/c++/13/bits/basic_ios.tcc:
-
-/usr/include/aarch64-linux-gnu/bits/wordsize.h:
-
-/usr/include/c++/13/pstl/execution_defs.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/__mbstate_t.h:
-
-/usr/include/c++/13/bits/unique_lock.h:
-
-/usr/include/c++/13/math.h:
-
-/usr/include/c++/13/unordered_map:
-
-/usr/include/aarch64-linux-gnu/bits/timesize.h:
-
-/usr/include/c++/13/bits/allocator.h:
-
-/usr/include/c++/13/bits/stl_bvector.h:
-
-/usr/include/c++/13/ios:
-
-/usr/local/cuda/targets/sbsa-linux/include/driver_functions.h:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/error_constants.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/sigset_t.h:
-
-/usr/include/aarch64-linux-gnu/bits/stdint-intn.h:
-
-/usr/include/aarch64-linux-gnu/bits/fp-logb.h:
-
-/usr/include/c++/13/bits/ostream_insert.h:
-
-/usr/include/c++/13/bits/stl_set.h:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/arm_bf16.h:
-
-/usr/include/c++/13/bits/atomic_lockfree_defines.h:
-
-/usr/include/aarch64-linux-gnu/bits/struct_mutex.h:
-
-/usr/include/aarch64-linux-gnu/bits/setjmp.h:
-
-/usr/include/aarch64-linux-gnu/bits/stdlib-float.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/__fpos_t.h:
-
-/usr/include/aarch64-linux-gnu/bits/fp-fast.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/FILE.h:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/arm_fp16.h:
-
-/usr/include/assert.h:
-
-/usr/include/c++/13/bits/cxxabi_forced.h:
-
-/usr/include/aarch64-linux-gnu/bits/cpu-set.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/mbstate_t.h:
-
-/usr/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/gthr.h:
-
-/usr/include/c++/13/ctime:
-
-/usr/include/c++/13/deque:
-
-/usr/include/aarch64-linux-gnu/bits/posix2_lim.h:
-
-/usr/include/c++/13/new:
-
-/usr/include/aarch64-linux-gnu/bits/types/__sigset_t.h:
-
-/usr/include/c++/13/set:
-
-/usr/include/c++/13/bits/shared_ptr_atomic.h:
-
-/usr/include/opencv4/opencv2/core/mat.hpp:
-
-/usr/include/c++/13/bits/exception_defines.h:
-
-/usr/include/opencv4/opencv2/flann/general.h:
-
-/usr/include/aarch64-linux-gnu/bits/endian.h:
-
-/usr/include/c++/13/bits/exception_ptr.h:
-
-/usr/include/c++/13/bits/stl_multimap.h:
-
-/usr/include/c++/13/bits/functexcept.h:
-
-/usr/include/c++/13/ext/numeric_traits.h:
-
-/usr/include/c++/13/bits/stl_iterator.h:
-
-/usr/include/c++/13/bits/functional_hash.h:
-
-/usr/include/opencv4/opencv2/core/cvdef.h:
-
-/usr/include/c++/13/bits/hash_bytes.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_60_atomic_functions.h:
-
-/usr/include/aarch64-linux-gnu/bits/xopen_lim.h:
-
-/usr/include/c++/13/bits/hashtable.h:
-
-/usr/include/opencv4/opencv2/flann/random.h:
-
-/usr/include/c++/13/bits/ios_base.h:
-
-/usr/include/c++/13/bits/locale_classes.h:
-
-/usr/include/c++/13/bits/istream.tcc:
-
-/usr/include/c++/13/bits/locale_conv.h:
-
-/usr/include/c++/13/bits/locale_facets.tcc:
-
-/usr/include/GL/gl.h:
-
-/usr/include/c++/13/bits/requires_hosted.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_30_intrinsics.h:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/gthr-default.h:
-
-/usr/include/c++/13/bits/locale_facets_nonio.tcc:
-
-/usr/local/cuda/targets/sbsa-linux/include/crt/device_functions.hpp:
-
-/usr/include/aarch64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/c++/13/bits/localefwd.h:
-
-/usr/include/c++/13/streambuf:
-
-/usr/include/c++/13/bits/memory_resource.h:
-
-/usr/local/cuda/targets/sbsa-linux/include/vector_functions.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/__FILE.h:
-
-/usr/include/c++/13/bits/memoryfwd.h:
-
-/usr/include/c++/13/tuple:
-
-/usr/include/c++/13/bits/list.tcc:
-
-/usr/include/c++/13/cfloat:
-
-/usr/include/c++/13/bits/nested_exception.h:
-
-/usr/include/c++/13/bits/node_handle.h:
-
-/usr/include/aarch64-linux-gnu/sys/cdefs.h:
-
-/usr/include/c++/13/bits/ostream.tcc:
-
-/usr/include/c++/13/bits/postypes.h:
-
-/usr/include/c++/13/bits/parse_numbers.h:
-
-/usr/include/aarch64-linux-gnu/bits/stdint-uintn.h:
-
-/usr/include/c++/13/bits/std_abs.h:
-
-/usr/include/c++/13/bits/stl_multiset.h:
-
-/usr/include/c++/13/bits/uses_allocator.h:
-
-/usr/include/strings.h:
-
-/usr/include/opencv4/opencv2/core/cuda.inl.hpp:
-
-/usr/include/c++/13/iomanip:
-
-/usr/include/opencv4/opencv2/objdetect/aruco_board.hpp:
-
-/usr/include/c++/13/bits/predefined_ops.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/clock_t.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/locale_t.h:
-
-/usr/include/c++/13/iosfwd:
-
-/usr/include/c++/13/bits/ptr_traits.h:
-
-/usr/include/c++/13/bits/refwrap.h:
-
-/usr/include/opencv4/opencv2/flann/saving.h:
-
-/usr/include/c++/13/string_view:
-
-/usr/include/aarch64-linux-gnu/bits/time.h:
-
-/usr/include/c++/13/map:
-
-/usr/include/wchar.h:
-
-/usr/include/c++/13/bits/shared_ptr_base.h:
-
-/usr/include/c++/13/bits/sstream.tcc:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_60_atomic_functions.hpp:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/stdint.h:
-
-/usr/include/c++/13/cwctype:
-
-/usr/include/linux/limits.h:
-
-/usr/include/c++/13/ratio:
-
-/usr/include/c++/13/bits/char_traits.h:
-
-/usr/include/c++/13/bits/std_function.h:
-
-/usr/include/c++/13/cstdint:
-
-/usr/include/c++/13/cstdlib:
-
-/usr/include/opencv4/opencv2/dnn/layer.hpp:
-
-/usr/include/c++/13/bits/stl_algobase.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
-
-/usr/include/c++/13/bits/stl_deque.h:
-
-/usr/include/c++/13/bits/stl_function.h:
-
-/usr/include/c++/13/bits/utility.h:
-
-/usr/include/c++/13/utility:
-
-/usr/include/c++/13/bits/stl_heap.h:
-
-/usr/include/stdio.h:
-
-/usr/include/c++/13/bits/stl_iterator_base_types.h:
-
-/usr/include/c++/13/bits/erase_if.h:
-
-/usr/include/c++/13/bits/stl_list.h:
-
-/usr/include/c++/13/debug/assertions.h:
-
-/usr/include/c++/13/bits/stl_map.h:
-
-/usr/include/c++/13/bits/new_allocator.h:
-
-/usr/include/c++/13/bits/stl_uninitialized.h:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/arm_neon.h:
-
-/usr/include/aarch64-linux-gnu/sys/select.h:
-
-/usr/include/aarch64-linux-gnu/gnu/stubs-lp64.h:
-
-/usr/include/c++/13/locale:
-
-/usr/lib/gcc/aarch64-linux-gnu/13/include/float.h:
-
-/usr/include/aarch64-linux-gnu/bits/types/__locale_t.h:
-
-/usr/include/c++/13/bits/stl_queue.h:
-
-/usr/include/c++/13/bits/stl_raw_storage_iter.h:
-
-/usr/include/aarch64-linux-gnu/bits/locale.h:
-
-/usr/include/c++/13/bits/stl_relops.h:
-
-/usr/include/c++/13/bits/stl_tempbuf.h:
-
-/usr/include/c++/13/bits/codecvt.h:
-
-/usr/include/c++/13/bits/stl_tree.h:
-
-/usr/include/c++/13/bits/stl_vector.h:
-
-/usr/include/c++/13/bits/specfun.h:
-
-/usr/include/c++/13/bits/streambuf.tcc:
-
-/usr/include/GLFW/glfw3.h:
-
-/usr/include/aarch64-linux-gnu/bits/types.h:
-
-/usr/include/c++/13/bits/streambuf_iterator.h:
-
-/usr/include/opencv4/opencv2/core/cuda_types.hpp:
-
-/usr/include/c++/13/ostream:
-
-/usr/local/cuda/targets/sbsa-linux/include/sm_20_atomic_functions.hpp:
-
-/usr/include/opencv4/opencv2/core/affine.hpp:
-
-/usr/include/c++/13/bits/string_view.tcc:
-
-/usr/include/c++/13/bits/stringfwd.h:
-
-/usr/include/c++/13/bits/locale_classes.tcc:
-
-/usr/include/c++/13/bits/uniform_int_dist.h:
-
-/usr/include/opencv4/opencv2/video.hpp:
-
-/usr/include/c++/13/cerrno:
-
-/usr/include/c++/13/chrono:
-
-/usr/include/aarch64-linux-gnu/bits/types/clockid_t.h:
-
-/usr/include/c++/13/climits:
-
-/usr/include/aarch64-linux-gnu/c++/13/bits/os_defines.h:
-
-/usr/include/c++/13/cmath:
-
-/usr/include/c++/13/system_error:
-
-/usr/include/c++/13/compare:
-
-/usr/include/linux/errno.h:
-
-/usr/include/c++/13/debug/debug.h:
-
-/usr/include/c++/13/ext/aligned_buffer.h:
-
-/usr/include/aarch64-linux-gnu/bits/waitflags.h:
-
-/usr/include/c++/13/ext/concurrence.h:
-
-/usr/include/c++/13/pstl/glue_algorithm_defs.h:
-
-/usr/include/c++/13/ext/string_conversions.h:
-
-/usr/include/c++/13/ext/type_traits.h:
-
-/usr/include/c++/13/functional:
-
-/usr/include/opencv4/opencv2/core/cvstd.hpp:
-
-/usr/include/c++/13/iostream:
-
-/usr/include/c++/13/istream:
-
-/usr/include/opencv4/opencv2/flann/logger.h:
-
-/usr/include/c++/13/limits:
-
-/usr/include/c++/13/ext/alloc_traits.h:
-
-/usr/include/c++/13/list:
-
-/usr/include/c++/13/memory:
-
-/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/opengl_renderer.cpp:
+/usr/include/c++/13/pstl/pstl_config.h:
 
 /usr/include/c++/13/exception:
 
+/usr/include/glm/detail/type_mat2x2.inl:
+
+/usr/include/glm/ext/matrix_float2x4.hpp:
+
+/usr/include/c++/13/memory:
+
+/usr/include/c++/13/list:
+
+/usr/include/c++/13/ext/alloc_traits.h:
+
+/usr/include/opencv4/opencv2/flann/logger.h:
+
+/usr/include/c++/13/istream:
+
+/usr/include/opencv4/opencv2/core/cvstd.hpp:
+
+/usr/include/c++/13/functional:
+
+/usr/include/c++/13/ext/type_traits.h:
+
+/usr/include/c++/13/ext/string_conversions.h:
+
+/usr/include/c++/13/pstl/glue_algorithm_defs.h:
+
+/usr/include/c++/13/ext/concurrence.h:
+
+/usr/include/aarch64-linux-gnu/bits/waitflags.h:
+
+/usr/include/c++/13/ext/aligned_buffer.h:
+
+/usr/include/c++/13/compare:
+
+/usr/include/c++/13/cmath:
+
+/usr/include/c++/13/climits:
+
+/usr/include/glm/ext/matrix_double2x4.hpp:
+
+/usr/include/c++/13/chrono:
+
+/usr/include/opencv4/opencv2/video.hpp:
+
+/usr/include/c++/13/bits/uniform_int_dist.h:
+
+/usr/include/c++/13/cerrno:
+
+/usr/include/c++/13/bits/stringfwd.h:
+
+/usr/include/opencv4/opencv2/core/affine.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_20_atomic_functions.hpp:
+
+/usr/include/glm/mat3x4.hpp:
+
+/usr/include/c++/13/ostream:
+
+/usr/include/c++/13/bits/streambuf_iterator.h:
+
+/usr/include/aarch64-linux-gnu/bits/types.h:
+
+/usr/include/glm/ext/quaternion_transform.inl:
+
+/usr/include/c++/13/bits/streambuf.tcc:
+
+/usr/include/c++/13/bits/specfun.h:
+
+/usr/include/c++/13/bits/stl_vector.h:
+
+/usr/include/glm/ext/vector_int2.hpp:
+
+/usr/include/c++/13/bits/stl_tree.h:
+
+/usr/include/c++/13/bits/stl_relops.h:
+
+/usr/include/c++/13/bits/stl_queue.h:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/float.h:
+
+/usr/include/aarch64-linux-gnu/sys/select.h:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/arm_neon.h:
+
+/usr/include/glm/ext/quaternion_geometric.hpp:
+
+/usr/include/glm/ext/matrix_float2x2_precision.hpp:
+
+/usr/include/c++/13/bits/stl_uninitialized.h:
+
+/usr/include/c++/13/bits/new_allocator.h:
+
+/usr/include/c++/13/locale:
+
+/usr/include/c++/13/bits/stl_map.h:
+
+/usr/include/glm/detail/_fixes.hpp:
+
+/usr/include/c++/13/debug/assertions.h:
+
+/usr/include/c++/13/debug/debug.h:
+
+/usr/include/c++/13/bits/stl_list.h:
+
+/usr/include/c++/13/bits/erase_if.h:
+
+/usr/include/c++/13/bits/stl_iterator_base_types.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/clockid_t.h:
+
+/usr/include/stdio.h:
+
+/usr/include/c++/13/bits/utility.h:
+
+/usr/include/c++/13/bits/stl_function.h:
+
+/usr/include/c++/13/bits/stl_deque.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
+
+/usr/include/c++/13/bits/stl_algobase.h:
+
+/usr/include/c++/13/cstdint:
+
+/usr/include/c++/13/bits/std_function.h:
+
+/usr/include/c++/13/bits/char_traits.h:
+
+/usr/include/c++/13/ratio:
+
+/usr/include/c++/13/cwctype:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/stdint.h:
+
+/usr/include/c++/13/bits/sstream.tcc:
+
+/usr/include/glm/ext/vector_double3_precision.hpp:
+
+/usr/include/c++/13/bits/shared_ptr_base.h:
+
+/usr/include/wchar.h:
+
+/usr/include/c++/13/string_view:
+
+/usr/include/opencv4/opencv2/flann/saving.h:
+
+/usr/include/c++/13/bits/refwrap.h:
+
+/usr/include/glm/ext/vector_uint4.hpp:
+
+/usr/include/c++/13/bits/ptr_traits.h:
+
+/usr/include/c++/13/iosfwd:
+
+/usr/include/aarch64-linux-gnu/bits/types/locale_t.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/clock_t.h:
+
+/usr/include/c++/13/bits/predefined_ops.h:
+
+/usr/include/opencv4/opencv2/objdetect/aruco_board.hpp:
+
+/usr/include/c++/13/iomanip:
+
+/usr/include/opencv4/opencv2/core/cuda.inl.hpp:
+
+/usr/include/glm/detail/compute_common.hpp:
+
+/usr/include/c++/13/bits/uses_allocator.h:
+
+/usr/include/c++/13/bits/stl_multiset.h:
+
+/usr/include/linux/errno.h:
+
+/usr/include/c++/13/bits/std_abs.h:
+
+/usr/include/aarch64-linux-gnu/bits/stdint-uintn.h:
+
+/usr/include/c++/13/bits/parse_numbers.h:
+
+/usr/include/glm/vector_relational.hpp:
+
+/usr/include/c++/13/bits/postypes.h:
+
+/usr/include/c++/13/bits/ostream.tcc:
+
+/usr/include/c++/13/bits/nested_exception.h:
+
+/usr/include/c++/13/tuple:
+
+/usr/include/c++/13/bits/memoryfwd.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/__FILE.h:
+
+/usr/include/glm/ext/matrix_float3x3_precision.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/vector_functions.h:
+
+/usr/include/opencv4/opencv2/core/cuda_types.hpp:
+
+/usr/include/glm/detail/type_mat2x3.inl:
+
 /usr/include/c++/13/pstl/glue_memory_defs.h:
 
-/usr/include/c++/13/pstl/pstl_config.h:
+/usr/include/c++/13/bits/memory_resource.h:
+
+/usr/include/c++/13/bits/localefwd.h:
+
+/usr/include/aarch64-linux-gnu/bits/uio_lim.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/device_functions.hpp:
+
+/usr/include/c++/13/bits/locale_facets_nonio.tcc:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/gthr-default.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_30_intrinsics.h:
+
+/usr/include/c++/13/bits/requires_hosted.h:
+
+/usr/include/c++/13/bits/locale_facets.tcc:
+
+/usr/include/c++/13/bits/istream.tcc:
+
+/usr/include/c++/13/bits/locale_classes.h:
+
+/usr/include/c++/13/bits/ios_base.h:
+
+/usr/include/glm/mat2x2.hpp:
+
+/usr/include/c++/13/bits/hashtable.h:
+
+/usr/include/aarch64-linux-gnu/bits/xopen_lim.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_60_atomic_functions.h:
+
+/usr/include/c++/13/bits/hash_bytes.h:
+
+/usr/include/c++/13/bits/functional_hash.h:
+
+/usr/include/c++/13/bits/stl_iterator.h:
+
+/usr/include/c++/13/ext/numeric_traits.h:
+
+/usr/include/glm/ext/vector_bool2_precision.hpp:
+
+/usr/include/c++/13/bits/functexcept.h:
+
+/usr/include/c++/13/bits/stl_multimap.h:
+
+/usr/include/c++/13/bits/exception_ptr.h:
+
+/usr/include/aarch64-linux-gnu/bits/endian.h:
+
+/usr/include/opencv4/opencv2/flann/general.h:
+
+/usr/include/opencv4/opencv2/core/mat.hpp:
+
+/usr/include/c++/13/bits/shared_ptr_atomic.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/__sigset_t.h:
+
+/usr/include/c++/13/new:
+
+/usr/include/aarch64-linux-gnu/bits/posix2_lim.h:
+
+/usr/include/c++/13/deque:
+
+/usr/include/glm/detail/type_vec2.hpp:
+
+/usr/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp:
+
+/usr/include/glm/ext/matrix_double3x3_precision.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/types/mbstate_t.h:
+
+/usr/include/glm/ext/vector_double4.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/cpu-set.h:
+
+/usr/include/c++/13/bits/cxxabi_forced.h:
+
+/usr/include/glm/ext/quaternion_trigonometric.inl:
+
+/usr/include/assert.h:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/arm_fp16.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/__fpos_t.h:
+
+/usr/include/aarch64-linux-gnu/bits/setjmp.h:
+
+/usr/include/GLFW/glfw3.h:
+
+/usr/include/aarch64-linux-gnu/bits/struct_mutex.h:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/arm_bf16.h:
+
+/usr/include/c++/13/bits/stl_set.h:
+
+/usr/include/aarch64-linux-gnu/bits/fp-logb.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/sigset_t.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/driver_functions.h:
+
+/usr/include/glm/gtc/constants.hpp:
+
+/usr/include/c++/13/bits/allocator.h:
+
+/usr/include/aarch64-linux-gnu/bits/timesize.h:
+
+/usr/include/c++/13/unordered_map:
+
+/usr/include/glm/detail/type_quat.hpp:
+
+/usr/include/glm/ext/vector_double2.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/types/__mbstate_t.h:
+
+/usr/include/c++/13/pstl/execution_defs.h:
+
+/usr/include/c++/13/bits/basic_ios.tcc:
+
+/usr/include/c++/13/complex:
+
+/usr/include/aarch64-linux-gnu/bits/long-double.h:
+
+/usr/include/aarch64-linux-gnu/bits/posix1_lim.h:
+
+/usr/include/c++/13/vector:
+
+/usr/include/c++/13/bits/node_handle.h:
+
+/usr/include/opencv4/opencv2/flann/miniflann.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/libc-header-start.h:
+
+/usr/include/glm/ext/vector_bool3_precision.hpp:
+
+/usr/include/c++/13/bits/unordered_map.h:
+
+/usr/include/aarch64-linux-gnu/bits/libm-simd-decl-stubs.h:
+
+/usr/include/c++/13/bits/quoted_string.h:
+
+/usr/include/aarch64-linux-gnu/bits/local_lim.h:
+
+/usr/include/c++/13/cstring:
+
+/usr/include/aarch64-linux-gnu/bits/locale.h:
+
+/usr/include/glm/detail/type_half.inl:
+
+/usr/include/aarch64-linux-gnu/bits/pthreadtypes.h:
+
+/usr/include/c++/13/bits/stl_bvector.h:
+
+/usr/include/aarch64-linux-gnu/bits/floatn-common.h:
+
+/usr/include/aarch64-linux-gnu/bits/stdint-intn.h:
+
+/usr/include/opencv4/opencv2/flann/any.h:
+
+/usr/include/c++/13/bits/exception.h:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/stdarg.h:
+
+/usr/include/c++/13/bits/move.h:
+
+/usr/include/c++/13/cctype:
+
+/usr/include/opencv4/opencv2/dnn/dnn.hpp:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/camera_capture.cpp:
+
+/usr/include/aarch64-linux-gnu/bits/floatn.h:
+
+/usr/include/aarch64-linux-gnu/bits/mathcalls.h:
+
+/usr/include/opencv4/opencv2/core/cvstd.inl.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/errno.h:
+
+/usr/include/glm/detail/func_common.inl:
+
+/usr/include/aarch64-linux-gnu/bits/types/timer_t.h:
+
+/usr/include/c++/13/cwchar:
+
+/usr/include/c++/13/bits/algorithmfwd.h:
+
+/usr/include/aarch64-linux-gnu/bits/pthread_stack_min-dynamic.h:
+
+/usr/include/glm/ext/matrix_double2x3_precision.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/byteswap.h:
+
+/usr/include/c++/13/system_error:
+
+/usr/include/c++/13/bits/ostream_insert.h:
+
+/usr/include/aarch64-linux-gnu/bits/atomic_wide_counter.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/error_t.h:
+
+/usr/include/c++/13/array:
+
+/usr/include/glm/detail/qualifier.hpp:
+
+/usr/include/glm/detail/type_mat2x3.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/struct_rwlock.h:
+
+/usr/include/strings.h:
+
+/usr/include/aarch64-linux-gnu/bits/sched.h:
+
+/usr/include/opencv4/opencv2/dnn/layer.hpp:
+
+/usr/include/c++/13/bits/locale_facets.h:
+
+/usr/include/aarch64-linux-gnu/bits/pthreadtypes-arch.h:
+
+/usr/include/glm/detail/type_mat3x2.inl:
+
+/usr/include/aarch64-linux-gnu/bits/types/cookie_io_functions_t.h:
+
+/usr/include/aarch64-linux-gnu/bits/fp-fast.h:
+
+/usr/include/c++/13/bits/stl_pair.h:
+
+/usr/include/c++/13/bits/charconv.h:
+
+/usr/include/c++/13/bits/invoke.h:
+
+/usr/include/aarch64-linux-gnu/bits/flt-eval-method.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/wint_t.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/c++allocator.h:
+
+/usr/include/opencv4/opencv2/stitching.hpp:
+
+/usr/include/opencv4/opencv2/stitching/warpers.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_100_rt.hpp:
+
+/usr/include/c++/13/mutex:
+
+/usr/include/aarch64-linux-gnu/bits/mathcalls-narrow.h:
+
+/usr/include/GL/gl.h:
+
+/usr/include/c++/13/cstddef:
+
+/usr/include/c++/13/bits/stl_algo.h:
+
+/usr/include/opencv4/opencv2/flann/ground_truth.h:
+
+/usr/include/opencv4/opencv2/core/cvdef.h:
+
+/usr/include/aarch64-linux-gnu/bits/endianness.h:
+
+/usr/include/aarch64-linux-gnu/bits/thread-shared-types.h:
+
+/usr/include/aarch64-linux-gnu/bits/math-vector.h:
+
+/usr/include/aarch64-linux-gnu/gnu/stubs.h:
+
+/usr/include/aarch64-linux-gnu/bits/stdint-least.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/messages_members.h:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/cuda_image_processor.cu:
+
+/usr/include/aarch64-linux-gnu/bits/stdlib-float.h:
+
+/usr/include/aarch64-linux-gnu/bits/mathcalls-helper-functions.h:
+
+/usr/include/c++/13/algorithm:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/opengl_renderer.cpp:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct_itimerspec.h:
+
+/usr/include/opencv4/opencv2/flann/random.h:
+
+/usr/include/opencv4/opencv2/flann/autotuned_index.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct_sched_param.h:
+
+/usr/include/aarch64-linux-gnu/bits/iscanonical.h:
+
+/usr/include/c++/13/bits/string_view.tcc:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_20_atomic_functions.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct_tm.h:
+
+/usr/include/c++/13/queue:
+
+/usr/include/aarch64-linux-gnu/bits/types/time_t.h:
+
+/usr/include/c++/13/bits/range_access.h:
+
+/usr/include/c++/13/tr1/hypergeometric.tcc:
+
+/usr/include/glm/detail/type_mat4x4.inl:
+
+/usr/include/c++/13/bits/hashtable_policy.h:
+
+/usr/include/c++/13/bits/unique_lock.h:
+
+/usr/include/aarch64-linux-gnu/bits/typesizes.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_90_rt.h:
+
+/usr/include/c++/13/bits/unique_ptr.h:
+
+/usr/include/c++/13/bits/locale_classes.tcc:
+
+/usr/include/aarch64-linux-gnu/bits/time.h:
+
+/usr/include/aarch64-linux-gnu/bits/uintn-identity.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_32_intrinsics.hpp:
+
+/usr/include/c++/13/bits/align.h:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/camera_capture.h:
+
+/usr/include/c++/13/bits/stl_construct.h:
+
+/usr/include/glm/ext/vector_int1_sized.hpp:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/gthr.h:
+
+/usr/include/opencv4/opencv2/core/cvstd_wrapper.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_100_rt.h:
+
+/usr/include/c++/13/bits/std_mutex.h:
+
+/usr/include/aarch64-linux-gnu/bits/wchar.h:
+
+/usr/include/glm/ext/matrix_float4x3.hpp:
+
+/usr/include/opencv4/opencv2/flann/config.h:
+
+/usr/include/c++/13/bits/locale_facets_nonio.h:
+
+/usr/include/opencv4/opencv2/flann/defines.h:
+
+/usr/include/linux/limits.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct_FILE.h:
+
+/usr/include/glm/detail/type_vec1.inl:
+
+/usr/include/aarch64-linux-gnu/bits/wctype-wchar.h:
+
+/usr/include/opencv4/opencv2/core/cuda.hpp:
+
+/usr/include/time.h:
+
+/usr/include/asm-generic/errno-base.h:
+
+/usr/include/c++/13/bits/stl_iterator_base_funcs.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/c++config.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/cpu_defines.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/error_constants.h:
+
+/usr/include/opencv4/opencv2/stitching/detail/matchers.hpp:
+
+/usr/include/glm/ext/vector_relational.inl:
+
+/usr/include/opencv4/opencv2/objdetect/face.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/types/__fpos64_t.h:
+
+/usr/include/c++/13/ext/atomicity.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/driver_types.h:
+
+/usr/include/c++/13/initializer_list:
+
+/usr/include/c++/13/tr1/bessel_function.tcc:
+
+/usr/include/c++/13/cstdlib:
+
+/usr/include/limits.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/atomic_word.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/math_functions.hpp:
+
+/usr/include/aarch64-linux-gnu/asm/errno.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/host_config.h:
+
+/usr/include/c++/13/tr1/gamma.tcc:
+
+/usr/include/opencv4/opencv2/flann/lsh_table.h:
+
+/usr/include/c++/13/backward/binders.h:
+
+/usr/include/c++/13/backward/auto_ptr.h:
+
+/usr/include/opencv4/opencv2/core/optim.hpp:
+
+/usr/include/aarch64-linux-gnu/sys/single_threaded.h:
+
+/usr/include/c++/13/bits/stl_tempbuf.h:
+
+/usr/include/aarch64-linux-gnu/sys/types.h:
+
+/usr/include/aarch64-linux-gnu/bits/time64.h:
+
+/usr/include/glm/ext/matrix_double4x4.hpp:
+
+/usr/include/alloca.h:
+
+/usr/include/c++/13/bit:
+
+/usr/include/c++/13/bits/allocated_ptr.h:
+
+/usr/include/c++/13/map:
+
+/usr/include/opencv4/opencv2/flann/kdtree_single_index.h:
+
+/usr/include/opencv4/opencv2/objdetect/aruco_detector.hpp:
+
+/usr/include/opencv4/opencv2/objdetect/aruco_dictionary.hpp:
+
+/usr/include/c++/13/bits/basic_string.tcc:
+
+/usr/include/c++/13/iostream:
+
+/usr/include/asm-generic/errno.h:
+
+/usr/include/c++/13/bits/shared_ptr.h:
+
+/usr/include/opencv4/opencv2/core/cv_cpu_dispatch.h:
+
+/usr/include/c++/13/bits/uses_allocator_args.h:
+
+/usr/include/opencv4/opencv2/core.hpp:
+
+/usr/include/glm/detail/type_vec1.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/select.h:
+
+/usr/include/c++/13/bits/atomic_base.h:
+
+/usr/include/glm/trigonometric.hpp:
+
+/usr/include/c++/13/bits/alloc_traits.h:
+
+/usr/include/c++/13/bits/concept_check.h:
+
+/usr/include/c++/13/bits/basic_ios.h:
+
+/usr/include/opencv4/opencv2/dnn/utils/inference_engine.hpp:
+
+/usr/include/c++/13/bits/cpp_type_traits.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/cudacc_ext.h:
+
+/usr/include/c++/13/cassert:
+
+/usr/include/aarch64-linux-gnu/bits/types/__locale_t.h:
+
+/usr/include/c++/13/bits/cxxabi_init_exception.h:
+
+/usr/include/opencv4/opencv2/core/vsx_utils.hpp:
+
+/usr/include/c++/13/bits/enable_special_members.h:
+
+/usr/include/glm/ext/vector_int4_sized.hpp:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/syslimits.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_70_rt.hpp:
+
+/usr/include/c++/13/sstream:
+
+/usr/include/c++/13/clocale:
+
+/usr/include/c++/13/stdexcept:
+
+/usr/include/c++/13/tr1/beta_function.tcc:
+
+/usr/include/c++/13/tr1/ell_integral.tcc:
+
+/usr/include/c++/13/math.h:
+
+/usr/include/c++/13/tr1/exp_integral.tcc:
+
+/usr/include/glm/detail/type_half.hpp:
+
+/usr/include/opencv4/opencv2/flann/heap.h:
+
+/usr/include/glm/mat2x4.hpp:
+
+/usr/include/c++/13/tr1/legendre_function.tcc:
+
+/usr/include/glm/ext/vector_bool2.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/timex.h:
+
+/usr/include/c++/13/tr1/modified_bessel_func.tcc:
+
+/usr/include/c++/13/tr1/poly_hermite.tcc:
+
+/usr/include/glm/ext/matrix_double3x3.hpp:
+
+/usr/include/opencv4/opencv2/flann/allocator.h:
+
+/usr/include/glm/detail/type_mat3x3.inl:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_20_intrinsics.hpp:
+
+/usr/include/c++/13/tr1/riemann_zeta.tcc:
+
+/usr/include/opencv4/opencv2/flann/linear_index.h:
+
+/usr/include/c++/13/tr1/poly_laguerre.tcc:
+
+/usr/include/c++/13/tr1/special_function_util.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/library_types.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/channel_descriptor.h:
+
+/usr/include/c++/13/cfloat:
+
+/usr/include/ctype.h:
+
+/usr/include/glm/gtc/quaternion.hpp:
+
+/usr/include/glm/ext/matrix_float4x3_precision.hpp:
+
+/usr/include/endian.h:
+
+/usr/include/glm/ext/matrix_float3x3.hpp:
+
+/usr/include/c++/13/bits/chrono.h:
+
+/usr/include/opencv4/opencv2/photo.hpp:
+
+/usr/include/stdint.h:
+
+/usr/include/errno.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/texture_types.h:
+
+/usr/include/c++/13/bits/list.tcc:
+
+/usr/include/glm/ext/matrix_double2x4_precision.hpp:
+
+/usr/include/c++/13/type_traits:
+
+/usr/include/features-time64.h:
+
+/usr/include/glm/ext/vector_int4.hpp:
+
+/usr/include/glm/detail/type_quat.inl:
+
+/usr/include/c++/13/string:
+
+/usr/include/features.h:
+
+/usr/include/libintl.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/c++locale.h:
+
+/usr/include/opencv4/opencv2/stitching/detail/exposure_compensate.hpp:
+
+/usr/include/glm/ext/matrix_float4x4_precision.hpp:
+
+/usr/include/c++/13/cstdio:
+
+/usr/include/opencv4/opencv2/flann/flann_base.hpp:
+
+/usr/include/math.h:
+
+/usr/include/glm/gtc/type_ptr.inl:
+
+/usr/include/glm/common.hpp:
+
+/usr/include/opencv4/opencv2/calib3d.hpp:
+
+/usr/include/opencv4/opencv2/core/async.hpp:
+
+/usr/include/opencv4/opencv2/core/base.hpp:
+
+/usr/include/opencv4/opencv2/core/bufferpool.hpp:
+
+/usr/include/opencv4/opencv2/objdetect/charuco_detector.hpp:
+
+/usr/include/glm/ext/matrix_double3x2_precision.hpp:
+
+/usr/include/opencv4/opencv2/core/check.hpp:
+
+/usr/include/locale.h:
+
+/usr/include/opencv4/opencv2/core/fast_math.hpp:
+
+/usr/include/opencv4/opencv2/core/mat.inl.hpp:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/main.cpp:
+
+/usr/include/opencv4/opencv2/core/matx.hpp:
+
+/usr/include/opencv4/opencv2/core/operations.hpp:
+
+/usr/include/opencv4/opencv2/video/tracking.hpp:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/os_defines.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/cuda_runtime.h:
+
+/usr/include/opencv4/opencv2/core/ovx.hpp:
+
+/usr/include/opencv4/opencv2/stitching/detail/motion_estimators.hpp:
+
+/usr/include/c++/13/limits:
+
+/usr/include/opencv4/opencv2/flann/kmeans_index.h:
+
+/usr/include/opencv4/opencv2/core/saturate.hpp:
+
+/usr/include/opencv4/opencv2/core/traits.hpp:
+
+/usr/include/aarch64-linux-gnu/gnu/stubs-lp64.h:
+
+/usr/include/aarch64-linux-gnu/bits/wordsize.h:
+
+/usr/include/opencv4/opencv2/core/utility.hpp:
+
+/usr/include/opencv4/opencv2/core/version.hpp:
+
+/usr/include/glm/detail/type_mat3x4.inl:
+
+/usr/include/glm/mat4x3.hpp:
+
+/usr/include/opencv4/opencv2/core/hal/interface.h:
+
+/usr/include/opencv4/opencv2/dnn.hpp:
+
+/usr/include/opencv4/opencv2/dnn/dict.hpp:
+
+/usr/include/string.h:
+
+/usr/include/c++/13/bits/vector.tcc:
+
+/usr/include/opencv4/opencv2/dnn/dnn.inl.hpp:
+
+/usr/include/glm/detail/type_vec3.hpp:
+
+/usr/include/opencv4/opencv2/dnn/version.hpp:
+
+/usr/include/GL/glew.h:
+
+/usr/include/opencv4/opencv2/features2d.hpp:
+
+/usr/include/opencv4/opencv2/flann.hpp:
+
+/usr/include/glm/ext/vector_int2_sized.hpp:
+
+/usr/include/c++/13/bits/stl_raw_storage_iter.h:
+
+/usr/include/opencv4/opencv2/flann/composite_index.h:
+
+/usr/include/opencv4/opencv2/core/persistence.hpp:
+
+/usr/include/opencv4/opencv2/flann/dist.h:
+
+/usr/include/glm/ext/vector_float1.hpp:
+
+/usr/include/opencv4/opencv2/flann/dynamic_bitset.h:
+
+/usr/include/opencv4/opencv2/flann/hierarchical_clustering_index.h:
+
+/usr/include/opencv4/opencv2/flann/index_testing.h:
+
+/usr/include/opencv4/opencv2/flann/matrix.h:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/time_members.h:
+
+/usr/include/opencv4/opencv2/flann/kdtree_index.h:
+
+/usr/include/opencv4/opencv2/flann/lsh_index.h:
+
+/usr/include/c++/13/bits/codecvt.h:
+
+/usr/include/opencv4/opencv2/stitching/detail/util.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/vector_types.h:
+
+/usr/include/glm/ext/vector_double1_precision.hpp:
+
+/usr/include/opencv4/opencv2/flann/nn_index.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_80_rt.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/device_atomic_functions.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct_timeval.h:
+
+/usr/include/opencv4/opencv2/flann/result_set.h:
+
+/usr/include/c++/13/bits/basic_string.h:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/src/cuda_opengl_interop.cpp:
+
+/usr/include/glm/ext/matrix_double4x2_precision.hpp:
+
+/usr/include/glm/detail/type_mat3x3.hpp:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/ctype_base.h:
+
+/usr/include/opencv4/opencv2/flann/sampling.h:
+
+/usr/include/opencv4/opencv2/flann/timer.h:
+
+/usr/include/opencv4/opencv2/highgui.hpp:
+
+/usr/include/glm/ext/matrix_double3x2.hpp:
+
+/usr/include/opencv4/opencv2/imgcodecs.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/device_launch_parameters.h:
+
+/usr/include/opencv4/opencv2/imgproc/segmentation.hpp:
+
+/usr/include/c++/13/bits/exception_defines.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_35_atomic_functions.h:
+
+/usr/include/c++/13/stdlib.h:
+
+/usr/include/opencv4/opencv2/ml.hpp:
+
+/usr/include/aarch64-linux-gnu/sys/cdefs.h:
+
+/usr/include/opencv4/opencv2/ml/ml.inl.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/device_double_functions.hpp:
+
+/usr/include/opencv4/opencv2/objdetect/barcode.hpp:
+
+/usr/include/opencv4/opencv2/objdetect/graphical_code_detector.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/common_functions.h:
+
+/usr/include/opencv4/opencv2/opencv.hpp:
+
+/usr/include/opencv4/opencv2/opencv_modules.hpp:
+
+/usr/include/opencv4/opencv2/stitching/detail/blenders.hpp:
+
+/usr/include/opencv4/opencv2/stitching/detail/camera.hpp:
+
+/usr/include/opencv4/opencv2/stitching/detail/seam_finders.hpp:
+
+/usr/include/glm/ext/matrix_double4x3_precision.hpp:
+
+/usr/include/opencv4/opencv2/stitching/detail/util_inl.hpp:
+
+/usr/include/opencv4/opencv2/stitching/detail/warpers.hpp:
+
+/usr/include/c++/13/utility:
+
+/usr/include/opencv4/opencv2/stitching/detail/warpers_inl.hpp:
+
+/usr/include/glm/ext/quaternion_trigonometric.hpp:
+
+/usr/include/opencv4/opencv2/video/background_segm.hpp:
+
+/usr/include/c++/13/streambuf:
+
+/usr/include/opencv4/opencv2/videoio.hpp:
+
+/usr/include/glm/matrix.hpp:
+
+/usr/include/glm/glm.hpp:
+
+/usr/include/pthread.h:
+
+/usr/include/sched.h:
+
+/usr/include/wctype.h:
+
+/usr/include/stdc-predef.h:
+
+/usr/include/glm/ext/vector_uint1_sized.hpp:
+
+/usr/include/stdlib.h:
+
+/usr/include/glm/detail/func_integer.inl:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/limits.h:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/cuda_image_processor.h:
+
+/usr/include/glm/simd/platform.h:
+
+/usr/include/glm/detail/type_vec4.hpp:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/cuda_opengl_interop.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/builtin_types.h:
+
+/usr/include/glm/gtc/matrix_transform.inl:
+
+/usr/include/aarch64-linux-gnu/c++/13/bits/ctype_inline.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/math_functions.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/device_double_functions.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/device_functions.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_20_intrinsics.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/host_defines.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_80_rt.hpp:
+
+/usr/include/c++/13/ctime:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_90_rt.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/cuda_device_runtime_api.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/cuda_runtime_api.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/device_atomic_functions.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/device_types.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_30_intrinsics.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_32_atomic_functions.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_32_atomic_functions.hpp:
+
+/usr/lib/gcc/aarch64-linux-gnu/13/include/stddef.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_32_intrinsics.h:
+
+/usr/include/glm/ext/matrix_float2x4_precision.hpp:
+
+/usr/include/glm/detail/compute_vector_relational.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_35_intrinsics.h:
+
+/usr/include/glm/gtc/constants.inl:
+
+/usr/include/opencv4/opencv2/imgproc.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_61_intrinsics.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_61_intrinsics.hpp:
+
+/usr/include/glm/ext/matrix_float4x2.hpp:
+
+/usr/include/aarch64-linux-gnu/bits/stdio_lim.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/surface_indirect_functions.h:
+
+/usr/include/c++/13/ios:
+
+/usr/local/cuda/targets/sbsa-linux/include/crt/sm_70_rt.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/surface_types.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/texture_indirect_functions.h:
+
+/usr/include/opencv4/opencv2/core/types.hpp:
+
+/usr/include/GL/glu.h:
+
+/usr/include/aarch64-linux-gnu/bits/types/FILE.h:
+
+/usr/include/aarch64-linux-gnu/bits/waitstatus.h:
+
+/usr/local/cuda/targets/sbsa-linux/include/cuda_gl_interop.h:
+
+/usr/include/c++/13/bits/stl_heap.h:
+
+/usr/include/c++/13/bits/atomic_lockfree_defines.h:
+
+/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VIDEO-FILTER-APPLICATION/include/opengl_renderer.h:
+
+/usr/include/glm/detail/_vectorize.hpp:
+
+/usr/include/glm/detail/func_geometric.inl:
+
+/usr/include/c++/13/set:
+
+/usr/include/glm/detail/func_matrix.inl:
+
+/usr/include/c++/13/bits/locale_conv.h:
+
+/usr/include/glm/detail/func_packing.inl:
+
+/usr/include/glm/integer.hpp:
+
+/usr/include/glm/ext/matrix_float4x4.hpp:
+
+/usr/include/glm/detail/func_trigonometric.inl:
+
+/usr/include/aarch64-linux-gnu/bits/types/struct_timespec.h:
+
+/usr/include/glm/detail/func_vector_relational.inl:
+
+/usr/include/glm/detail/setup.hpp:
+
+/usr/include/glm/ext/matrix_clip_space.inl:
+
+/usr/include/glm/detail/type_float.hpp:
+
+/usr/include/opencv4/opencv2/flann/params.h:
+
+/usr/include/glm/detail/type_mat2x2.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/vector_functions.hpp:
+
+/usr/include/glm/detail/type_mat2x4.hpp:
+
+/usr/include/glm/detail/type_mat2x4.inl:
+
+/usr/include/glm/detail/type_mat3x2.hpp:
+
+/usr/include/glm/detail/type_mat3x4.hpp:
+
+/usr/include/glm/detail/func_exponential.inl:
+
+/usr/include/glm/detail/type_mat4x2.hpp:
+
+/usr/include/glm/detail/type_mat4x2.inl:
+
+/usr/include/glm/detail/type_mat4x3.hpp:
+
+/usr/include/opencv4/opencv2/objdetect.hpp:
+
+/usr/include/glm/detail/type_mat4x3.inl:
+
+/usr/include/glm/detail/type_mat4x4.hpp:
+
+/usr/include/glm/detail/type_vec2.inl:
+
+/usr/include/glm/detail/type_vec3.inl:
+
+/usr/include/glm/ext/quaternion_float_precision.hpp:
+
+/usr/include/c++/13/typeinfo:
+
+/usr/include/glm/detail/type_vec4.inl:
+
+/usr/include/glm/mat3x3.hpp:
+
+/usr/include/c++/13/bits/deque.tcc:
+
+/usr/include/glm/exponential.hpp:
+
+/usr/include/opencv4/opencv2/core/neon_utils.hpp:
+
+/usr/include/glm/ext/matrix_clip_space.hpp:
+
+/usr/include/glm/ext/matrix_double2x2.hpp:
+
+/usr/include/opencv4/opencv2/flann/all_indices.h:
+
+/usr/include/glm/ext/matrix_double2x2_precision.hpp:
+
+/usr/local/cuda/targets/sbsa-linux/include/sm_60_atomic_functions.hpp:
+
+/usr/include/glm/ext/matrix_double2x3.hpp:

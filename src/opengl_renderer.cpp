@@ -63,8 +63,13 @@ bool OpenGLRenderer::initialize( int width, int height, int channels)
         cleanup();
         return false;
     }
+	
+    // Enable depth testing
+	glEnable(GL_DEPTH_TEST);
+
 
     cout << "OpenGL initialized successfully!" << endl;
+
 
   /*  // Create texture
     if (!createTexture())
@@ -234,17 +239,20 @@ bool OpenGLRenderer::updateTextureFromPBO(GLuint pbo)
 
 bool OpenGLRenderer::createQuad()
 {
+	// Maintain the original image aspect ratio
+    float aspect = static_cast<float>(width) / height;
+
     // Position and texture coordinates
     float vertices[] =
     {
-        // Position        // Texture coordinates
-        -1.0f, -1.0f,      0.0f, 1.0f,
+        // Position        	   // Texture coordinates
+        -aspect, -1.0f,  0.0f,      0.0f, 1.0f,
 
-         1.0f, -1.0f,      1.0f, 1.0f,
+         aspect, -1.0f,  0.0f,      1.0f, 1.0f,
 
-        -1.0f,  1.0f,      0.0f, 0.0f,
+        -aspect,  1.0f,  0.0f,      0.0f, 0.0f,
 
-         1.0f,  1.0f,      1.0f, 0.0f
+         aspect,  1.0f,  0.0f,      1.0f, 0.0f
     };
 
     // Generate VAO
@@ -268,10 +276,10 @@ bool OpenGLRenderer::createQuad()
     // Position attribute
     glVertexAttribPointer(
         0,
-        2,
+        3,
         GL_FLOAT,
         GL_FALSE,
-        4 * sizeof(float),
+        5 * sizeof(float),
         (void*)0
     );
 
@@ -283,8 +291,8 @@ bool OpenGLRenderer::createQuad()
         2,
         GL_FLOAT,
         GL_FALSE,
-        4 * sizeof(float),
-        (void*)(2 * sizeof(float))
+        5 * sizeof(float),
+        (void*)(3 * sizeof(float))
     );
 
     glEnableVertexAttribArray(1);
@@ -310,15 +318,17 @@ bool OpenGLRenderer::createShaderProgram()
 
         #version 330 core
 
-        layout(location = 0) in vec2 aPosition;
+        layout(location = 0) in vec3 aPosition;
 
         layout(location = 1) in vec2 aTexCoord;
 
         out vec2 TexCoord;
 
+	uniform mat4 uMVP;
+
         void main()
         {
-            gl_Position = vec4(aPosition, 0.0, 1.0);
+            gl_Position = uMVP * vec4(aPosition, 1.0);
 
             TexCoord = aTexCoord;
         }
@@ -501,6 +511,11 @@ bool OpenGLRenderer::createShaderProgram()
         shaderProgram,
         "isGray"
     );
+	
+    mvpLocation = glGetUniformLocation(
+    	shaderProgram,
+    	"uMVP"
+    );
 
     // Set texture unit 0
     glUseProgram(shaderProgram);
@@ -515,6 +530,99 @@ bool OpenGLRenderer::createShaderProgram()
     return true;
 }
 
+
+//================================== keyboard input processing ===========================================
+
+
+void OpenGLRenderer::processInput()
+{
+    // =====================================
+    // Translation
+    // =====================================
+
+    if (glfwGetKey(window, GLFW_KEY_UP) == GLFW_PRESS)
+    {
+        positionY += 0.05f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_DOWN) == GLFW_PRESS)
+    {
+        positionY -= 0.05f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS)
+    {
+        positionX -= 0.05f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS)
+    {
+        positionX += 0.05f;
+    }
+
+
+    // =====================================
+    // Rotation around X-axis
+    // =====================================
+
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+    {
+        rotationX += 0.5f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+    {
+        rotationX -= 0.5f;
+    }
+
+
+    // =====================================
+    // Rotation around Y-axis
+    // =====================================
+
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+    {
+        rotationY -= 0.5f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+    {
+        rotationY += 0.5f;
+    }
+
+
+    // =====================================
+    // Rotation around Z-axis
+    // =====================================
+
+    if (glfwGetKey(window, GLFW_KEY_X) == GLFW_PRESS)
+    {
+        rotationZ -= 0.5f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_Z) == GLFW_PRESS)
+    {
+        rotationZ += 0.5f;
+    }
+
+
+    // =====================================
+    // Zoom
+    // =====================================
+
+    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS)
+    {
+        fov -= 1.0f;
+    }
+
+    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS)
+    {
+        fov += 1.0f;
+    }
+
+}
+
+
 //================================ OPENGL RENDERING ==================================
 
 void OpenGLRenderer::render()
@@ -522,61 +630,197 @@ void OpenGLRenderer::render()
     // Make OpenGL context current
     makeContextCurrent();
 
-    // Set viewport
+    // =====================================
+    // 2. Process keyboard input
+    // =====================================
+
+    processInput();
+
+
+    // =====================================
+    // 3. Configure viewport
+    // =====================================
+
+    int framebufferWidth;
+    int framebufferHeight;
+
+    glfwGetFramebufferSize(
+        window,
+        &framebufferWidth,
+        &framebufferHeight
+    );
+
+    if (framebufferWidth == 0 || framebufferHeight == 0)
+    {
+        return;
+    }
+
     glViewport(
         0,
         0,
-        width,
-        height
+        framebufferWidth,
+        framebufferHeight
     );
 
-    // Clear the screen
+
+    // =====================================
+    // 4. Clear color and depth buffers
+    // =====================================
+
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 
-    glClear(GL_COLOR_BUFFER_BIT);
+    glClear(
+        GL_COLOR_BUFFER_BIT |
+        GL_DEPTH_BUFFER_BIT
+    );
 
-    // Activate shader program
+
+    // =====================================
+    // 5. MODEL MATRIX
+    // =====================================
+
+    glm::mat4 model = glm::mat4(1.0f);
+
+    // Translate the mesh
+    model = glm::translate(
+        model,
+        glm::vec3(positionX, positionY, positionZ)
+    );
+
+    // Rotate around X-axis
+    model = glm::rotate(
+        model,
+        glm::radians(rotationX),
+        glm::vec3(1.0f, 0.0f, 0.0f)
+    );
+
+    // Rotate around Y-axis
+    model = glm::rotate(
+        model,
+        glm::radians(rotationY),
+        glm::vec3(0.0f, 1.0f, 0.0f)
+    );
+
+    // Rotate around Y-axis
+    model = glm::rotate(
+        model,
+        glm::radians(rotationZ),
+        glm::vec3(0.0f, 0.0f, 1.0f)
+    );
+
+
+    // =====================================
+    // 6. VIEW MATRIX
+    // =====================================
+
+    glm::mat4 view = glm::lookAt(
+
+        // Camera position
+        glm::vec3(0.0f, 0.0f, 3.0f),
+
+        // Camera looking towards origin
+        glm::vec3(0.0f, 0.0f, 0.0f),
+
+        // Camera up direction
+        glm::vec3(0.0f, 1.0f, 0.0f)
+    );
+
+
+    // =====================================
+    // 7. PROJECTION MATRIX
+    // =====================================
+
+    glm::mat4 projection = glm::perspective(
+
+        // Field of view
+        glm::radians(fov),
+
+        // Framebuffer aspect ratio
+        static_cast<float>(framebufferWidth) /
+        framebufferHeight,
+
+        // Near clipping plane
+        0.1f,
+
+        // Far clipping plane
+        100.0f
+    );
+
+
+    // =====================================
+    // 8. COMBINE MVP MATRICES
+    // =====================================
+
+    glm::mat4 mvp = projection * view * model;
+
+
+    // =====================================
+    // 9. Activate shader program
+    // =====================================
+
     glUseProgram(shaderProgram);
 
-    // Activate texture unit 0
+
+    // Send MVP matrix to vertex shader
+    glUniformMatrix4fv(
+        mvpLocation,
+        1,
+        GL_FALSE,
+        glm::value_ptr(mvp)
+    );
+
+
+    // =====================================
+    // 10. Bind texture
+    // =====================================
+
     glActiveTexture(GL_TEXTURE0);
 
-    // Bind texture
     glBindTexture(
         GL_TEXTURE_2D,
         texture
     );
 
-    // Tell shader to use texture unit 0
     glUniform1i(
         textureLocation,
         0
     );
 
-    // Select grayscale or RGB display
+    // Select grayscale or RGB rendering
     glUniform1i(
         grayLocation,
         (channels == 1) ? 1 : 0
     );
 
-    // Bind VAO
+
+    // =====================================
+    // 11. Render 3D textured mesh
+    // =====================================
+
     glBindVertexArray(VAO);
 
-    // Draw rectangle
     glDrawArrays(
         GL_TRIANGLE_STRIP,
         0,
         4
     );
 
-    // Unbind resources
+
+    // =====================================
+    // 12. Unbind resources
+    // =====================================
+
     glBindVertexArray(0);
 
     glBindTexture(GL_TEXTURE_2D, 0);
 
     glUseProgram(0);
 
-    // Swap front and back buffers
+
+    // =====================================
+    // 13. Display rendered output
+    // =====================================
+
     glfwSwapBuffers(window);
 }
 

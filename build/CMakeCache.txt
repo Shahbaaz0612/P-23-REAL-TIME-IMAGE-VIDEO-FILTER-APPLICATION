@@ -498,6 +498,9 @@ RealTimeImageFilter_SOURCE_DIR:STATIC=/home/mirafra/cuda/P-23-REAL-TIME-IMAGE-VI
 //The directory containing a CMake configuration file for glfw3.
 glfw3_DIR:PATH=/usr/lib/aarch64-linux-gnu/cmake/glfw3
 
+//The directory containing a CMake configuration file for glm.
+glm_DIR:PATH=/usr/share/cmake/glm
+
 
 ########################
 # INTERNAL cache entries

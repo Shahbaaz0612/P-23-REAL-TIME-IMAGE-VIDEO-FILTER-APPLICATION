@@ -4,6 +4,9 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 class OpenGLRenderer
 {
@@ -67,6 +70,25 @@ private:
     GLint textureLocation = -1;
     GLint grayLocation = -1;
 
+    // MVP uniform location
+GLint mvpLocation = -1;
+
+// Translation
+float positionX = 0.0f;
+float positionY = 0.0f;
+float positionZ = 0.0f;
+
+// Rotation angles in degrees
+float rotationX = 0.0f;
+float rotationY = 0.0f;
+float rotationZ = 0.0f;
+
+// Perspective field of view
+float fov = 45.0f;
+
+
+// Keyboard input processing
+void processInput();
     
 };
 
