@@ -328,12 +328,25 @@ int main()
 
     int exitCode = 0;
 
+    	double totalCaptureTime = 0.0;
+	double totalCudaTime = 0.0;
+	double totalTextureTime = 0.0;
+	double totalRenderTime = 0.0;
+	double totalEventTime = 0.0;	
+    
+    	// FPS measurement variables
+	int frameCount = 0;
+	double fps = 0.0;
+	double averageFrameTime = 0.0;
+	auto startTime = chrono::steady_clock::now();
+
 
     while (!renderer.shouldClose())
     {
         // -------------------------------------
         // Step 1: Capture camera frame
         // -------------------------------------
+	     auto captureStart = chrono::steady_clock::now();
 
             if (!camera.captureFrame(frame))
             {
@@ -342,6 +355,11 @@ int main()
                 exitCode = -1;
                 break;
             }
+
+	    auto captureEnd = chrono::steady_clock::now();
+
+	totalCaptureTime += chrono::duration<double, milli>(
+        			captureEnd - captureStart ).count();
 	
 	// Verify mapped memory and frame format	
 	if ( frame.data != h_input ||
@@ -365,6 +383,8 @@ int main()
         // -------------------------------------
         // Step 3: Map PBO
         // -------------------------------------
+	
+	auto cudaStart = chrono::steady_clock::now();
 
         if (!interop.mapPBO(&d_output))
         {
@@ -375,6 +395,11 @@ int main()
         }
 
         pboMapped = true;
+	
+	auto cudaEnd = chrono::steady_clock::now();
+
+	totalCudaTime += chrono::duration<double, milli>(
+    			cudaEnd - cudaStart ).count();
 
 
         // -------------------------------------
@@ -455,7 +480,7 @@ int main()
 
 	cudaEventElapsedTime(&executionTime, start, stop);
 
-	cout<< "Execution Time: " << executionTime << endl;
+	//cout<< "Execution Time: " << executionTime << endl;
 
         // -------------------------------------
         // Step 6: Unmap PBO
@@ -474,6 +499,9 @@ int main()
         // -------------------------------------
         // Step 8: Update OpenGL texture from PBO
         // -------------------------------------
+	
+	auto textureStart = chrono::steady_clock::now();
+
         if (!renderer.updateTextureFromPBO(interop.getPBO()))
         {
             cout << "Texture update failed!" << endl;
@@ -482,13 +510,97 @@ int main()
             break;
         }
 
+	auto textureEnd = chrono::steady_clock::now();
+
+	totalTextureTime += chrono::duration<double, milli>(
+    			    textureEnd - textureStart ).count();
+
         // Render processed image
+	
+	auto renderStart = chrono::steady_clock::now();
+
         renderer.render();
+
+	auto renderEnd = chrono::steady_clock::now();
+
+	totalRenderTime += chrono::duration<double, milli>(
+    			   renderEnd - renderStart ).count();
         
         // -------------------------------------
         // Step 9: Process OpenGL window events
         // -------------------------------------
-        renderer.pollEvents();
+        auto eventStart = chrono::steady_clock::now();
+	
+	renderer.pollEvents();
+
+	auto eventEnd = chrono::steady_clock::now();
+
+	totalEventTime += chrono::duration<double, milli>(
+    			  eventEnd - eventStart ).count();
+
+	// ========================================
+	// Complete application FPS measurement
+	// ========================================
+
+	// Count completed frame
+	frameCount++;
+
+	// Get current time
+	auto currentTime = chrono::steady_clock::now();
+	
+	// Calculate elapsed time in seconds
+	double elapsedTime = chrono::duration<double>(
+			    currentTime - startTime
+				).count();
+
+	// Calculate FPS approximately every second
+	if (elapsedTime >= 1.0)
+	{
+	    	fps = frameCount / elapsedTime;
+
+	    	averageFrameTime =
+	        	(elapsedTime * 1000.0) / frameCount;
+		
+	     	cout << fixed << setprecision(3);
+
+    		cout << "\n========== PERFORMANCE ==========" << endl;
+
+		cout << "Application FPS     : "<< fps << endl;
+
+    		cout << "Avg Frame Time      : "<< averageFrameTime << " ms" << endl;
+
+	    	cout << "Camera Capture Time : "
+         			<< totalCaptureTime / frameCount << " ms" << endl;
+
+    cout << "CUDA + PBO Time     : "
+         << totalCudaTime / frameCount << " ms" << endl;
+
+    cout << "Latest Kernel Time  : "
+         << executionTime << " ms" << endl;
+
+    cout << "Texture Update Time : "
+         << totalTextureTime / frameCount << " ms" << endl;
+
+    cout << "OpenGL Render Time  : "
+         << totalRenderTime / frameCount << " ms" << endl;
+
+    cout << "Event Polling Time  : "
+         << totalEventTime / frameCount << " ms" << endl;
+
+    cout << "=================================" << endl;
+
+    // Reset timing accumulators
+    totalCaptureTime = 0.0;
+    totalCudaTime = 0.0;
+    totalTextureTime = 0.0;
+    totalRenderTime = 0.0;
+    totalEventTime = 0.0;
+
+    		// Reset for next measurement interval
+    		frameCount = 0;
+
+    		startTime = currentTime;
+	}
     }
 
 
