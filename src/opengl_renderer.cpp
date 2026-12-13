@@ -620,6 +620,24 @@ void OpenGLRenderer::processInput()
         fov += 1.0f;
     }
 
+
+    // ==================================
+    // Reset
+    // ==================================
+
+    if (glfwGetKey(window, GLFW_KEY_R) == GLFW_PRESS)
+    {
+    	positionX = 0.0f;
+    	positionY = 0.0f;
+    	positionZ = 0.0f;
+
+    	rotationX = 0.0f;
+    	rotationY = 0.0f;
+    	rotationZ = 0.0f;
+
+    	fov = 45.0f;
+    }
+
 }
 
 
@@ -701,7 +719,7 @@ void OpenGLRenderer::render()
         glm::vec3(0.0f, 1.0f, 0.0f)
     );
 
-    // Rotate around Y-axis
+    // Rotate around Z-axis
     model = glm::rotate(
         model,
         glm::radians(rotationZ),
