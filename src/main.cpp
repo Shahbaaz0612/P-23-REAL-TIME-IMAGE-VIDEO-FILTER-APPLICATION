@@ -12,8 +12,7 @@ using namespace std;
 
 // Available filter
 enum class Filter
-{
-//	ORIGINAL = 0,	
+{	
     INVERSION = 1,
     GRAYSCALE = 2,
     BLUR = 3
@@ -21,6 +20,15 @@ enum class Filter
 
 int main()
 {
+	cudaError_t mappingError = cudaSetDeviceFlags(cudaDeviceMapHost);
+
+	if (mappingError != cudaSuccess)
+	{
+    		cout << "Failed to enable host memory mapping: "
+         		<< cudaGetErrorString(mappingError) << endl;
+    		return -1;
+	}
+	
     // =========================================
     // 1. SELECT FILTER
     // =========================================
@@ -194,6 +202,7 @@ int main()
 
         if (!renderer.createTexture())
         {       
+            interop.cleanup();
             renderer.cleanup();
             camera.releaseCamera();
             return -1;
@@ -205,6 +214,7 @@ int main()
     // ============================ 
     if (!renderer.createQuad())
     {
+    	interop.cleanup();
         renderer.cleanup();
         camera.releaseCamera();
         return -1;
@@ -215,28 +225,62 @@ int main()
     // 8. CUDA INPUT MEMORY ALLOCATION
     // =========================================
 
-    unsigned char* d_input = nullptr;
+    	unsigned char* h_input = nullptr;
+	unsigned char* d_input = nullptr;
 
-    cudaError_t err = cudaMalloc(
-        (void**)&d_input,
-        inputBytes
-    );
+	// Allocate mapped pinned host memory
+	cudaError_t err = cudaHostAlloc(
+    		(void**)&h_input,
+    		inputBytes,
+    		cudaHostAllocMapped
+	);
 
-    if (err != cudaSuccess)
-    {
-        cout << "CUDA memory allocation failed: "
-             << cudaGetErrorString(err) << endl;
+	if (err != cudaSuccess)
+	{
+   		 cout << "Mapped memory allocation failed: "
+         	 << cudaGetErrorString(err) << endl;
 
-        renderer.makeContextCurrent();
+    		interop.cleanup();
+    		renderer.cleanup();
+    		camera.releaseCamera();
+    		return -1;
+	}
 
-        interop.cleanup();
+	// Get CUDA-accessible pointer
+	err = cudaHostGetDevicePointer(
+    		(void**)&d_input,
+    		h_input,
+    		0
+    	);
 
-        renderer.cleanup();
+	if (err != cudaSuccess)
+	{
+    		cout << "Failed to obtain device pointer: "
+         		<< cudaGetErrorString(err) << endl;
 
-        camera.releaseCamera();
+    		cudaFreeHost(h_input);
 
-        return -1;
-    }
+    		interop.cleanup();
+    		renderer.cleanup();
+    		camera.releaseCamera();
+    		return -1;
+	}
+	
+	frame = cv::Mat( height, width, CV_8UC3, h_input );
+	
+	cout << "\n===== Mapped Memory Information =====" << endl;
+
+	cout << "Host Pointer: "
+    		<< static_cast<void*>(h_input) << endl;
+
+	cout << "Device Pointer: "
+     		<< static_cast<void*>(d_input) << endl;
+
+	cout << "OpenCV Frame Pointer: "
+     		<< static_cast<void*>(frame.data) << endl;
+
+	cout << "Allocated Memory: "
+     		<< inputBytes << " bytes" << endl; 
 
 
     // =========================================
@@ -259,11 +303,14 @@ int main()
     // 10. Create shader program
     // ==============================
     
-    if (!renderer.createShaderProgram())
-    {
-        renderer.cleanup();
-        camera.releaseCamera();
-        return -1;
+    if (!renderer.createShaderProgram()) {
+    	frame.release();
+    	cudaFreeHost(h_input);
+    	renderer.makeContextCurrent();
+    	interop.cleanup();
+    	renderer.cleanup();
+    	camera.releaseCamera();
+    	return -1;
     }
 
 
@@ -279,8 +326,6 @@ int main()
 
     bool pboMapped = false;
 
-    bool firstFrame = true;
-
     int exitCode = 0;
 
 
@@ -290,8 +335,6 @@ int main()
         // Step 1: Capture camera frame
         // -------------------------------------
 
-        if (!firstFrame)
-        {
             if (!camera.captureFrame(frame))
             {
                 cout << "Frame capture failed!" << endl;
@@ -299,59 +342,26 @@ int main()
                 exitCode = -1;
                 break;
             }
-        }
-
-        firstFrame = false;
-
-
-        // Ensure continuous memory
-
-        if (!frame.isContinuous())
-        {
-            frame = frame.clone();
-        }
-
-
-        // Verify frame dimensions and format
-
-        if (frame.cols != width ||
-            frame.rows != height ||
-            frame.type() != CV_8UC3)
-        {
-            cout << "Unexpected camera frame format!" << endl;
-
-            exitCode = -1;
-            break;
-        }
 	
-	cv::imshow("Original", frame);
+	// Verify mapped memory and frame format	
+	if ( frame.data != h_input ||
+    		frame.cols != width ||
+    		frame.rows != height ||
+    		frame.type() != CV_8UC3 ||
+    		frame.step != static_cast<size_t>(width) * 3 )
+	{
+    		cout << "Camera did not reuse the mapped buffer!" << endl;
+    		exitCode = -1;
+    		break;
+	}
+
 	
+/*	cv::imshow("Original", frame);
 	if(cv::waitKey(1) == 27){
 	       	break;
         }
-
-
-        // -------------------------------------
-        // Step 2: Copy frame from Host to Device
-        // -------------------------------------
-
-        err = cudaMemcpy(
-            d_input,
-            frame.data,
-            inputBytes,
-            cudaMemcpyHostToDevice
-        );
-
-        if (err != cudaSuccess)
-        {
-            cout << "Host to Device copy failed: "
-                 << cudaGetErrorString(err) << endl;
-
-            exitCode = -1;
-            break;
-        }
-
-
+*/
+	
         // -------------------------------------
         // Step 3: Map PBO
         // -------------------------------------
@@ -499,13 +509,16 @@ int main()
             pboMapped = false;
         }
     }
-
+	
+	// Release cv::Mat reference
+	frame.release();
 
     // Free CUDA input memory
-    if (d_input != nullptr)
+    if (h_input != nullptr)
     {
-        cudaFree(d_input);
+        cudaFreeHost(h_input);
 
+        h_input = nullptr;
         d_input = nullptr;
     }
 
