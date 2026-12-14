@@ -530,6 +530,39 @@ bool OpenGLRenderer::createShaderProgram()
     return true;
 }
 
+// ============================================================================================================
+// Runtime filter selection
+// ======================================
+
+int OpenGLRenderer::getFilterSelection() const
+{
+    if (window == nullptr)
+    {
+        return 0;
+    }
+
+    // Image Inversion
+    if (glfwGetKey(window, GLFW_KEY_1) == GLFW_PRESS)
+    {
+        return 1;
+    }
+
+    // Grayscale
+    if (glfwGetKey(window, GLFW_KEY_2) == GLFW_PRESS)
+    {
+        return 2;
+    }
+
+    // Box Blur
+    if (glfwGetKey(window, GLFW_KEY_3) == GLFW_PRESS)
+    {
+        return 3;
+    }
+
+    // No filter selection key pressed
+    return 0;
+}
+
 
 //================================== keyboard input processing ===========================================
 

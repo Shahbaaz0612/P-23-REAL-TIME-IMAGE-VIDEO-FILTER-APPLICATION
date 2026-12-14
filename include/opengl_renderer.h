@@ -41,6 +41,9 @@ public:
     // Process window events
 	void pollEvents();
 
+	// Runtime filter selection
+	int getFilterSelection() const;
+
     // Destructor
     ~OpenGLRenderer();
 

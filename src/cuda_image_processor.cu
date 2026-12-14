@@ -24,9 +24,18 @@ void gray_kernel(const unsigned char* d_input, unsigned char* d_gray, int width,
         if(x < width && y < height){
 
                 int index = (y * width + x) * 3;
-                int i = (y * width + x);
+		
+		// Calculate grayscale intensity
+        	unsigned char gray =
+            		0.114f * d_input[index] +
+            		0.587f * d_input[index + 1] +
+            		0.299f * d_input[index + 2];
+		
+		// Store grayscale intensity in all 3 channels
+        	d_gray[index]     = gray;
+        	d_gray[index + 1] = gray;
+        	d_gray[index + 2] = gray;
 
-                d_gray[i] =  (0.114f * d_input[index]) + (0.587f * d_input[index+1]) + (0.299f * d_input[index+2]);
         }
 }
 

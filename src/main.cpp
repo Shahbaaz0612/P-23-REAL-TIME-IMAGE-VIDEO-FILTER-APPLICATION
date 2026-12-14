@@ -56,10 +56,7 @@ int main()
     Filter selectedFilter = static_cast<Filter>(choice);
 
 
-    // Determine output channels
-
-    int channels = (selectedFilter == Filter::GRAYSCALE) ? 1 : 3;
-
+    const int channels = 3;
 
     cout << "\nSelected Filter: ";
 
@@ -173,11 +170,8 @@ int main()
     if (!interop.createPBO(pboSize))
     {
         cout << "PBO creation failed!" << endl;
-
         renderer.cleanup();
-
         camera.releaseCamera();
-
         return -1;
     }
 
@@ -186,13 +180,9 @@ int main()
     if (!interop.registerPBOWithCUDA())
     {
         cout << "PBO registration failed!" << endl;
-
         interop.cleanup();
-
         renderer.cleanup();
-
         camera.releaseCamera();
-
         return -1;
     }
     
@@ -343,6 +333,39 @@ int main()
 
     while (!renderer.shouldClose())
     {
+	 // =========================================
+    // Runtime filter selection
+    // =========================================
+
+    int newFilter = renderer.getFilterSelection();
+
+    if (newFilter >= 1 && newFilter <= 3)
+    {
+        Filter requestedFilter =
+            static_cast<Filter>(newFilter);
+
+        // Change only if a different filter is selected
+        if (requestedFilter != selectedFilter)
+        {
+            selectedFilter = requestedFilter;
+
+            switch (selectedFilter)
+            {
+                case Filter::INVERSION:
+                    cout << "Switched to Inversion" << endl;
+                    break;
+
+                case Filter::GRAYSCALE:
+                    cout << "Switched to Grayscale" << endl;
+                    break;
+
+                case Filter::BLUR:
+                    cout << "Switched to Box Blur" << endl;
+                    break;
+            }
+        }
+    }
+
         // -------------------------------------
         // Step 1: Capture camera frame
         // -------------------------------------
