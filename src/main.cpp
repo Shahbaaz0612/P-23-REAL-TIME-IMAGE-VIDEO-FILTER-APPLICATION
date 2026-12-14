@@ -314,6 +314,9 @@ int main()
 
     unsigned char* d_output = nullptr;
 
+   // Current box blur radius (3 = 7x7 blur, same as before)
+    int blurRadius = 3;
+
     bool pboMapped = false;
 
     int exitCode = 0;
@@ -334,8 +337,8 @@ int main()
     while (!renderer.shouldClose())
     {
 	 // =========================================
-    // Runtime filter selection
-    // =========================================
+    	 // Runtime filter selection
+    	 // =========================================
 
     int newFilter = renderer.getFilterSelection();
 
@@ -365,6 +368,28 @@ int main()
             }
         }
     }
+
+    	// =========================================
+        // Runtime blur radius adjustment
+        // =========================================
+
+        int radiusChange = renderer.getBlurRadiusChange();
+	if (selectedFilter == Filter::BLUR)
+	{
+		int newRadius = blurRadius + radiusChange;
+
+            // Allow only values between 1 and 7
+            if (newRadius >= MIN_BLUR_RADIUS && newRadius <= MAX_BLUR_RADIUS && newRadius != blurRadius)
+            {
+                blurRadius = newRadius;
+
+                int size = 2 * blurRadius + 1;
+
+                cout << "Blur radius: " << blurRadius
+                     << " (" << size << "x" << size << ")" << endl;
+            }
+	}
+
 
         // -------------------------------------
         // Step 1: Capture camera frame
@@ -470,7 +495,8 @@ int main()
                     width,
                     height,
                     grid,
-                    block
+                    block,
+		    blurRadius
                 );
 
                 break;

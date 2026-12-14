@@ -39,16 +39,16 @@ void gray_kernel(const unsigned char* d_input, unsigned char* d_gray, int width,
         }
 }
 
-__global__ void blur_kernel(const unsigned char *input, unsigned char *output, int width,int height)
+__global__ void blur_kernel(const unsigned char *input, unsigned char *output, int width,int height, int radius)
 {
-    int filter_size = 7;
-    int halo_pixel = (filter_size - 1) / 2;
+    int filter_size = 2 * radius + 1;
+    int halo_pixel = radius;
 
     int tile_size = blockDim.x + 2 * halo_pixel;
 
-    // Shared memory for 22 x 22 pixels, 3 channels (BGR)
-    __shared__ unsigned char tile[22][22][3];
-
+    // 
+    __shared__ unsigned char tile[16 + 2 * MAX_BLUR_RADIUS][16 + 2 * MAX_BLUR_RADIUS][3];
+    
     // Thread coordinates inside the block
     int tx = threadIdx.x;
     int ty = threadIdx.y;
@@ -165,11 +165,12 @@ cudaError_t launch_blur_kernel(const unsigned char* d_input,
                         int width,
                         int height,
                         dim3 grid,
-                        dim3 block) {
+                        dim3 block,
+			int radius) {
 
 	cudaEventRecord(start);
 	
-	blur_kernel<<<grid, block>>>(d_input, d_blur, width, height);
+	blur_kernel<<<grid, block>>>(d_input, d_blur, width, height, radius);
 
 	cudaEventRecord(stop);
 

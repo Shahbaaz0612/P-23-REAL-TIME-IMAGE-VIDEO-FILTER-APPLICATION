@@ -563,6 +563,40 @@ int OpenGLRenderer::getFilterSelection() const
     return 0;
 }
 
+// ========================================================================================================
+// Blur radius control: '[' decreases, ']' increases
+// ============================================================
+
+int OpenGLRenderer::getBlurRadiusChange()
+{
+    if (window == nullptr)
+    {
+        return 0;
+    }
+
+    int change = 0;
+
+    bool leftNow  = (glfwGetKey(window, GLFW_KEY_LEFT_BRACKET)  == GLFW_PRESS);
+    bool rightNow = (glfwGetKey(window, GLFW_KEY_RIGHT_BRACKET) == GLFW_PRESS);
+
+    // Act only when the key was just pressed (not while held down)
+    if (leftNow && !leftBracketWasPressed)
+    {
+        change = -1;
+    }
+
+    if (rightNow && !rightBracketWasPressed)
+    {
+        change = 1;
+    }
+
+    // Remember the state for the next frame
+    leftBracketWasPressed  = leftNow;
+    rightBracketWasPressed = rightNow;
+
+    return change;
+}
+
 
 //================================== keyboard input processing ===========================================
 

@@ -4,6 +4,9 @@
 #include <cuda_runtime.h>
 #include <device_launch_parameters.h>
 
+#define MIN_BLUR_RADIUS 1
+#define MAX_BLUR_RADIUS 7
+
 extern cudaEvent_t start, stop;
 extern float executionTime;
 
@@ -30,7 +33,8 @@ cudaError_t launch_blur_kernel(const unsigned char* d_input,
                         int width,
                         int height,
                         dim3 grid,
-                        dim3 block);
+                        dim3 block,
+			int radius);
 
 
 #endif

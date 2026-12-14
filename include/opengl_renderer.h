@@ -44,8 +44,11 @@ public:
 	// Runtime filter selection
 	int getFilterSelection() const;
 
-    // Destructor
-    ~OpenGLRenderer();
+	// Blur radius key control:
+	int getBlurRadiusChange();
+    
+	// Destructor
+	~OpenGLRenderer();
 
 
 private:
@@ -92,6 +95,10 @@ float fov = 45.0f;
 
 // Keyboard input processing
 void processInput();
+
+// Previous state of '[' and ']' keys
+    bool leftBracketWasPressed = false;
+    bool rightBracketWasPressed = false;
     
 };
 
