@@ -1,6 +1,7 @@
 #include <iostream>
 #include <opencv2/opencv.hpp>
 #include <cuda_runtime.h>
+#include <cstdio>
 
 #include "camera_capture.h"
 #include "cuda_image_processor.h"
@@ -17,6 +18,27 @@ enum class Filter
     GRAYSCALE = 2,
     BLUR = 3
 };
+
+// Draw the HUD text in BGR image(every sec.)
+void drawHudImage(cv::Mat& hudImage, double fps, double kernelMs, double renderMs)
+{
+    // background color - black
+    hudImage.setTo(cv::Scalar(0, 0, 0));
+
+    char line[64];
+
+    snprintf(line, sizeof(line), "FPS    : %.1f", fps);
+    cv::putText(hudImage, line, cv::Point(10, 25),
+                cv::FONT_HERSHEY_SIMPLEX, 0.4, cv::Scalar(0, 255, 0), 1, cv::LINE_AA);
+
+    snprintf(line, sizeof(line), "Kernel : %.3f ms", kernelMs);
+    cv::putText(hudImage, line, cv::Point(10, 47),
+                cv::FONT_HERSHEY_SIMPLEX, 0.4, cv::Scalar(0, 255, 0), 1, cv::LINE_AA);
+
+    snprintf(line, sizeof(line), "Render : %.3f ms", renderMs);
+    cv::putText(hudImage, line, cv::Point(10, 74),
+                cv::FONT_HERSHEY_SIMPLEX, 0.4, cv::Scalar(0, 255, 0), 1, cv::LINE_AA);
+}
 
 int main()
 {
@@ -303,7 +325,32 @@ int main()
     	return -1;
     }
 
+    // ==============================
+    // Create HUD overlay
+    // ==============================
 
+    const int HUD_WIDTH  = 260;
+    const int HUD_HEIGHT = 90;
+
+    if (!renderer.createHud(HUD_WIDTH, HUD_HEIGHT))
+    {
+        frame.release();
+        cudaFreeHost(h_input);
+        renderer.makeContextCurrent();
+        interop.cleanup();
+        renderer.cleanup();
+        camera.releaseCamera();
+        return -1;
+    }
+
+    // Small CPU image that holds the HUD text
+    cv::Mat hudImage(HUD_HEIGHT, HUD_WIDTH, CV_8UC3);
+
+    // Show zeros until the first measurement is ready
+    drawHudImage(hudImage, 0.0, 0.0, 0.0);
+    renderer.updateHud(hudImage.data);
+
+    // ===============================================
     //cuda Event Creation(Calculating Execution Time)    
 	initCudaEvents();
 
@@ -326,7 +373,8 @@ int main()
 	double totalTextureTime = 0.0;
 	double totalRenderTime = 0.0;
 	double totalEventTime = 0.0;	
-    
+   	 double totalKernelTime = 0.0;
+	 
     	// FPS measurement variables
 	int frameCount = 0;
 	double fps = 0.0;
@@ -528,6 +576,7 @@ int main()
         }
 
 	cudaEventElapsedTime(&executionTime, start, stop);
+	totalKernelTime += executionTime;
 
 	//cout<< "Execution Time: " << executionTime << endl;
 
@@ -565,7 +614,6 @@ int main()
     			    textureEnd - textureStart ).count();
 
         // Render processed image
-	
 	auto renderStart = chrono::steady_clock::now();
 
         renderer.render();
@@ -638,12 +686,21 @@ int main()
 
     cout << "=================================" << endl;
 
+        // ----- HUD: redraw the overlay text -----
+    	drawHudImage(hudImage,
+                 fps,
+                 totalKernelTime / frameCount,
+                 totalRenderTime / frameCount);
+
+    	renderer.updateHud(hudImage.data);
+
     // Reset timing accumulators
     totalCaptureTime = 0.0;
     totalCudaTime = 0.0;
     totalTextureTime = 0.0;
     totalRenderTime = 0.0;
     totalEventTime = 0.0;
+    totalKernelTime = 0.0;
 
     		// Reset for next measurement interval
     		frameCount = 0;

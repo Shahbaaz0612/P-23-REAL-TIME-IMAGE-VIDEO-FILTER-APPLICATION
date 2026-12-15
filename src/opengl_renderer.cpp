@@ -707,6 +707,115 @@ void OpenGLRenderer::processInput()
 
 }
 
+//================================ HUD CREATION ==================================
+
+bool OpenGLRenderer::createHud(int hudWidth, int hudHeight)
+{
+    this->hudWidth = hudWidth;
+    this->hudHeight = hudHeight;
+
+    // ----- HUD texture -----
+    glGenTextures(1, &hudTexture);
+    glBindTexture(GL_TEXTURE_2D, hudTexture);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8,
+                 hudWidth, hudHeight, 0,
+                 GL_RGB, GL_UNSIGNED_BYTE, nullptr);
+
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    // ----- HUD quad (top-left corner of the window) -----
+    // Coordinates are screen coordinates from -1 to +1
+    float margin = 0.03f;
+
+    float left   = -1.0f + margin;
+    float top    =  1.0f - margin;
+    float right  = left + 2.0f * hudWidth  / width;
+    float bottom = top  - 2.0f * hudHeight / height;
+
+    float vertices[] =
+    {
+        // Position            // Texture coordinates
+        left,  bottom, 0.0f,   0.0f, 1.0f,
+        right, bottom, 0.0f,   1.0f, 1.0f,
+        left,  top,    0.0f,   0.0f, 0.0f,
+        right, top,    0.0f,   1.0f, 0.0f
+    };
+
+    glGenVertexArrays(1, &hudVAO);
+    glBindVertexArray(hudVAO);
+
+    glGenBuffers(1, &hudVBO);
+    glBindBuffer(GL_ARRAY_BUFFER, hudVBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+    // Position attribute
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE,
+                          5 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+
+    // Texture coordinate attribute
+    glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE,
+                          5 * sizeof(float), (void*)(3 * sizeof(float)));
+    glEnableVertexAttribArray(1);
+
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+    glBindVertexArray(0);
+
+    cout << "HUD overlay created successfully!" << endl;
+
+    return true;
+}
+
+//================================ HUD UPDATE ==================================
+
+void OpenGLRenderer::updateHud(const unsigned char* bgrData)
+{
+    if (hudTexture == 0 || bgrData == nullptr)
+    {
+        return;
+    }
+
+    makeContextCurrent();
+
+    glBindTexture(GL_TEXTURE_2D, hudTexture);
+
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+    // OpenCV images are BGR, so GL_BGR is used here
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0,
+                    hudWidth, hudHeight,
+                    GL_BGR, GL_UNSIGNED_BYTE, bgrData);
+
+    glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+//================================ HUD DRAWING ==================================
+
+void OpenGLRenderer::drawHud()
+{
+    // Identity matrix = no 3D transform, so the HUD stays fixed on screen
+    glm::mat4 identity = glm::mat4(1.0f);
+
+    glUniformMatrix4fv(mvpLocation, 1, GL_FALSE, glm::value_ptr(identity));
+
+    // Depth test off, so the HUD is always drawn on top of the video
+    glDisable(GL_DEPTH_TEST);
+
+    glBindTexture(GL_TEXTURE_2D, hudTexture);
+    glBindVertexArray(hudVAO);
+
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+
+    glEnable(GL_DEPTH_TEST);
+}
 
 //================================ OPENGL RENDERING ==================================
 
@@ -715,17 +824,11 @@ void OpenGLRenderer::render()
     // Make OpenGL context current
     makeContextCurrent();
 
-    // =====================================
     // 2. Process keyboard input
-    // =====================================
-
     processInput();
 
 
-    // =====================================
     // 3. Configure viewport
-    // =====================================
-
     int framebufferWidth;
     int framebufferHeight;
 
@@ -748,10 +851,7 @@ void OpenGLRenderer::render()
     );
 
 
-    // =====================================
     // 4. Clear color and depth buffers
-    // =====================================
-
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 
     glClear(
@@ -760,10 +860,7 @@ void OpenGLRenderer::render()
     );
 
 
-    // =====================================
-    // 5. MODEL MATRIX
-    // =====================================
-
+    // 5. MODEL MATRIX ===========================
     glm::mat4 model = glm::mat4(1.0f);
 
     // Translate the mesh
@@ -794,10 +891,7 @@ void OpenGLRenderer::render()
     );
 
 
-    // =====================================
-    // 6. VIEW MATRIX
-    // =====================================
-
+    // 6. VIEW MATRIX ========================
     glm::mat4 view = glm::lookAt(
 
         // Camera position
@@ -811,10 +905,7 @@ void OpenGLRenderer::render()
     );
 
 
-    // =====================================
-    // 7. PROJECTION MATRIX
-    // =====================================
-
+    // 7. PROJECTION MATRIX ===================
     glm::mat4 projection = glm::perspective(
 
         // Field of view
@@ -890,6 +981,15 @@ void OpenGLRenderer::render()
         4
     );
 
+    // =====================================
+    // Draw HUD overlay on top of the video
+    // =====================================
+
+    if (hudTexture != 0)
+    {
+        drawHud();
+    }
+
 
     // =====================================
     // 12. Unbind resources
@@ -962,6 +1062,25 @@ void OpenGLRenderer::cleanup()
             VAO = 0;
         }
        
+	// Delete HUD resources
+        if (hudTexture != 0)
+        {
+            glDeleteTextures(1, &hudTexture);
+            hudTexture = 0;
+        }
+
+        if (hudVBO != 0)
+        {
+            glDeleteBuffers(1, &hudVBO);
+            hudVBO = 0;
+        }
+
+        if (hudVAO != 0)
+        {
+            glDeleteVertexArrays(1, &hudVAO);
+            hudVAO = 0;
+        }
+
          // Delete shader program
         if (shaderProgram != 0)
         {

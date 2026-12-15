@@ -46,6 +46,10 @@ public:
 
 	// Blur radius key control:
 	int getBlurRadiusChange();
+
+	// HUD overlay
+	bool createHud(int hudWidth, int hudHeight);
+	void updateHud(const unsigned char* bgrData);
     
 	// Destructor
 	~OpenGLRenderer();
@@ -91,6 +95,17 @@ float rotationZ = 0.0f;
 
 // Perspective field of view
 float fov = 45.0f;
+
+
+    // HUD overlay resources
+    GLuint hudTexture = 0;
+    GLuint hudVAO = 0;
+    GLuint hudVBO = 0;
+    int hudWidth = 0;
+    int hudHeight = 0;
+
+    // Draw the HUD quad (called from render)
+    void drawHud();
 
 
 // Keyboard input processing
