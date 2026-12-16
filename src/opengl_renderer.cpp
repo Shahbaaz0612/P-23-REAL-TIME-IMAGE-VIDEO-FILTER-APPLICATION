@@ -237,23 +237,52 @@ bool OpenGLRenderer::updateTextureFromPBO(GLuint pbo)
 
 //================================ VAO and VBO creation ==================================
 
-bool OpenGLRenderer::createQuad()
+bool OpenGLRenderer::createCube()
 {
-	// Maintain the original image aspect ratio
-    float aspect = static_cast<float>(width) / height;
 
-    // Position and texture coordinates
-    float vertices[] =
-    {
-        // Position        	   // Texture coordinates
-        -aspect, -1.0f,  0.0f,      0.0f, 1.0f,
+    // Cube vertex Position and texture coordinates
+float vertices[] = {
+ // Front (+Z)
+ -0.5f,-0.5f, 0.5f,  0,1,
+  0.5f,-0.5f, 0.5f,  1,1,
+  0.5f, 0.5f, 0.5f,  1,0,
+ -0.5f, 0.5f, 0.5f,  0,0,
+ // Back (-Z)
+  0.5f,-0.5f,-0.5f,  0,1,
+ -0.5f,-0.5f,-0.5f,  1,1,
+ -0.5f, 0.5f,-0.5f,  1,0,
+  0.5f, 0.5f,-0.5f,  0,0,
+ // Left (-X)
+ -0.5f,-0.5f,-0.5f,  0,1,
+ -0.5f,-0.5f, 0.5f,  1,1,
+ -0.5f, 0.5f, 0.5f,  1,0,
+ -0.5f, 0.5f,-0.5f,  0,0,
+ // Right (+X)
+  0.5f,-0.5f, 0.5f,  0,1,
+  0.5f,-0.5f,-0.5f,  1,1,
+  0.5f, 0.5f,-0.5f,  1,0,
+  0.5f, 0.5f, 0.5f,  0,0,
+ // Top (+Y)
+ -0.5f, 0.5f, 0.5f,  0,1,
+  0.5f, 0.5f, 0.5f,  1,1,
+  0.5f, 0.5f,-0.5f,  1,0,
+ -0.5f, 0.5f,-0.5f,  0,0,
+ // Bottom (-Y)
+ -0.5f,-0.5f,-0.5f,  0,1,
+  0.5f,-0.5f,-0.5f,  1,1,
+  0.5f,-0.5f, 0.5f,  1,0,
+ -0.5f,-0.5f, 0.5f,  0,0,
+};
 
-         aspect, -1.0f,  0.0f,      1.0f, 1.0f,
-
-        -aspect,  1.0f,  0.0f,      0.0f, 0.0f,
-
-         aspect,  1.0f,  0.0f,      1.0f, 0.0f
-    };
+//indices - 2 triangles each face..
+unsigned int indices[] = {
+     0,  1,  2,   2,  3,  0,   // front
+     4,  5,  6,   6,  7,  4,   // back
+     8,  9, 10,  10, 11,  8,   // left
+    12, 13, 14,  14, 15, 12,   // right
+    16, 17, 18,  18, 19, 16,   // top
+    20, 21, 22,  22, 23, 20    // bottom
+};
 
     // Generate VAO
     glGenVertexArrays(1, &VAO);
@@ -272,6 +301,20 @@ bool OpenGLRenderer::createQuad()
         vertices,
         GL_STATIC_DRAW
     );
+
+    // Generate and bind EBO
+    glGenBuffers(1, &EBO);
+
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+
+    // Copy index data into EBO
+    glBufferData(
+        GL_ELEMENT_ARRAY_BUFFER,
+        sizeof(indices),
+        indices,
+        GL_STATIC_DRAW
+    );
+
 
     // Position attribute
     glVertexAttribPointer(
@@ -302,7 +345,7 @@ bool OpenGLRenderer::createQuad()
 
     glBindVertexArray(0);
 
-    cout << "VAO and VBO created successfully!" << endl;
+    cout << "VAO, VBO and EBO created successfully!" << endl;
 
     return true;
 }
@@ -975,10 +1018,12 @@ void OpenGLRenderer::render()
 
     glBindVertexArray(VAO);
 
-    glDrawArrays(
-        GL_TRIANGLE_STRIP,
-        0,
-        4
+
+    glDrawElements(
+    	GL_TRIANGLES,
+    	36,
+    	GL_UNSIGNED_INT,
+    	(void*)0
     );
 
     // =====================================
@@ -1061,6 +1106,13 @@ void OpenGLRenderer::cleanup()
             glDeleteVertexArrays(1, &VAO);
             VAO = 0;
         }
+
+	// Delete EBO
+	if (EBO != 0)
+	{
+    		glDeleteBuffers(1, &EBO);
+    		EBO = 0;
+	}
        
 	// Delete HUD resources
         if (hudTexture != 0)

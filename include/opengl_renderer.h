@@ -25,7 +25,7 @@ public:
     bool updateTextureFromPBO(GLuint pbo);
 
 	//creat VAO and VBO
-	bool createQuad();
+	bool createCube();
 	
 	bool createShaderProgram();
 
@@ -69,9 +69,10 @@ private:
 
     bool glfwInitialized = false;
     
-	// VAO and VBO
+	// VAO, VBO, EBO
     GLuint VAO = 0;
     GLuint VBO = 0;
+    GLuint EBO = 0;
 
 	// Shader program
     GLuint shaderProgram = 0;

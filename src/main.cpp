@@ -222,9 +222,9 @@ int main()
 
     
     // ============================ 
-    // 7. Create VAO and VBO..
+    // 7. Create VAO, VBO and EBO...
     // ============================ 
-    if (!renderer.createQuad())
+    if (!renderer.createCube())
     {
     	interop.cleanup();
         renderer.cleanup();
