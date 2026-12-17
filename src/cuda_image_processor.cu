@@ -39,6 +39,8 @@ void gray_kernel(const unsigned char* d_input, unsigned char* d_gray, int width,
         }
 }
 
+
+
 __global__ void blur_kernel(const unsigned char *input, unsigned char *output, int width,int height, int radius)
 {
     int filter_size = 2 * radius + 1;
@@ -126,6 +128,56 @@ __global__ void blur_kernel(const unsigned char *input, unsigned char *output, i
     }
 }
 
+/*
+__global__
+void blur_kernel(
+    const unsigned char* d_input,
+    unsigned char* d_blur,
+    int width,
+    int height,
+    int radius)
+{
+    int x = threadIdx.x + blockIdx.x * blockDim.x;
+    int y = threadIdx.y + blockIdx.y * blockDim.y;
+
+    int filter_size = 2 * radius + 1;
+    int totalPixels = filter_size * filter_size;
+
+    if (x < width && y < height)
+    {
+        int sumB = 0;
+        int sumG = 0;
+        int sumR = 0;
+
+        for (int dy = -radius; dy <= radius; dy++)
+        {
+            for (int dx = -radius; dx <= radius; dx++)
+            {
+                int yy = y + dy;
+                int xx = x + dx;
+
+                if (xx >= 0 && xx < width &&
+                    yy >= 0 && yy < height)
+                {
+                    int pixel = (xx + yy * width) * 3;
+
+                    sumB += d_input[pixel];
+                    sumG += d_input[pixel + 1];
+                    sumR += d_input[pixel + 2];
+                }
+            }
+        }
+
+        int index = (x + width * y) * 3;
+
+        d_blur[index]     = sumB / totalPixels;
+        d_blur[index + 1] = sumG / totalPixels;
+        d_blur[index + 2] = sumR / totalPixels;
+    }
+}
+*/
+
+/////=======================
 
 cudaError_t launch_inversion_kernel(const unsigned char* d_input,
                              unsigned char* d_invert,

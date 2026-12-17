@@ -1,0 +1,90 @@
+Generating SQLite file TP05_Pipeline.sqlite from TP05_Pipeline.nsys-rep
+
+
+
+Processing [TP05_Pipeline.sqlite] with [/opt/nvidia/nsight-systems/2025.6.3/host-linux-armv8/reports/cuda_api_sum.py]... 
+ ** CUDA API Summary (cuda_api_sum):
+ Time (%)  Total Time (ns)  Num Calls   Avg (ns)     Med (ns)    Min (ns)    Max (ns)   StdDev (ns)               Name             
+ --------  ---------------  ---------  -----------  -----------  ---------  ----------  -----------  ------------------------------
+     51.9    1,331,839,296        683  1,949,984.3  1,191,552.0     47,136  12,604,768  1,428,957.8  cudaEventSynchronize          
+     26.8      688,341,600        683  1,007,820.8  1,058,880.0    279,104   2,519,104    320,515.4  cudaGraphicsMapResources      
+     10.0      257,243,456        683    376,637.6    354,144.0     97,600   2,486,464    259,638.7  cudaLaunchKernel              
+      6.9      176,274,912        683    258,089.2    225,760.0    106,304   1,831,360    146,617.0  cudaGraphicsUnmapResources    
+      3.7       95,330,688      1,366     69,788.2     46,608.0     14,304   1,479,136     89,512.2  cudaEventRecord               
+      0.4        9,681,184        683     14,174.5     15,072.0      1,824     157,920      6,925.3  cuKernelGetName               
+      0.1        2,110,176          1  2,110,176.0  2,110,176.0  2,110,176   2,110,176          0.0  cudaGraphicsGLRegisterBuffer  
+      0.0          907,488          1    907,488.0    907,488.0    907,488     907,488          0.0  cudaFreeHost                  
+      0.0          835,072          1    835,072.0    835,072.0    835,072     835,072          0.0  cudaGraphicsUnregisterResource
+      0.0          766,912          1    766,912.0    766,912.0    766,912     766,912          0.0  cudaHostAlloc                 
+      0.0          266,432          1    266,432.0    266,432.0    266,432     266,432          0.0  cuLibraryLoadData             
+      0.0           75,168          2     37,584.0     37,584.0      2,272      72,896     49,938.7  cudaEventCreate               
+      0.0           45,184          3     15,061.3     21,248.0      1,664      22,272     11,613.7  cuLibraryGetKernel            
+      0.0           25,376          2     12,688.0     12,688.0      4,288      21,088     11,879.4  cudaEventDestroy              
+      0.0           21,920          1     21,920.0     21,920.0     21,920      21,920          0.0  cuModuleGetLoadingMode        
+
+
+
+
+Processing [TP05_Pipeline.sqlite] with [/opt/nvidia/nsight-systems/2025.6.3/host-linux-armv8/reports/cuda_gpu_kern_sum.py]... 
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+ Time (%)  Total Time (ns)  Instances   Avg (ns)     Med (ns)    Min (ns)    Max (ns)   StdDev (ns)                                 Name                               
+ --------  ---------------  ---------  -----------  -----------  ---------  ----------  -----------  ------------------------------------------------------------------
+     80.2      667,342,304        255  2,617,028.6  2,150,368.0  1,366,048  12,570,112  1,398,134.2  blur_kernel(const unsigned char *, unsigned char *, int, int, int)
+     10.0       83,599,680        222    376,575.1    411,152.0    139,872     564,608    100,179.0  gray_kernel(const unsigned char *, unsigned char *, int, int)     
+      9.8       81,643,776        206    396,329.0    417,104.0    204,768     709,856    101,904.1  inversion_kernel(const unsigned char *, unsigned char *, int, int)
+
+
+
+Processing [TP05_Pipeline.sqlite] with [/opt/nvidia/nsight-systems/2025.6.3/host-linux-armv8/reports/cuda_gpu_mem_time_sum.py]... 
+SKIPPED: TP05_Pipeline.sqlite does not contain GPU memory data.
+
+
+
+========= COMPUTE-SANITIZER
+
+======================================
+   CUDA IMAGE VIDEO FILTER APPLICATION
+======================================
+1. Image Inversion
+2. Grayscale
+3. Box Blur
+
+Select Filter:
+Selected Filter: Image Inversion
+====== Camera Opened Successfully ======
+Frames/Sec: 30
+Width: 640
+Height: 480
+Backend Name: V4L2
+
+Image Width: 640
+Image Height: 480
+Input Memory: 921600 bytes
+PBO Memory: 921600 bytes
+OpenGL initialized successfully!
+PBO created successfully!
+PBO size: 921600 bytes
+PBO registered with CUDA successfully!
+OpenGL texture created successfully!
+VAO, VBO and EBO created successfully!
+
+===== Mapped Memory Information =====
+Host Pointer: 0x1024c6000
+Device Pointer: 0x1024c6000
+OpenCV Frame Pointer: 0x1024c6000
+Allocated Memory: 921600 bytes
+
+CUDA initialization completed!
+Starting frame processing...
+Shaders compiled and linked successfully!
+HUD overlay created successfully!
+
+
+Releasing resources...
+CUDA-OpenGL interop cleanup completed!
+OpenGL resources released!
+Application terminated!
+OpenGL resources released!
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+

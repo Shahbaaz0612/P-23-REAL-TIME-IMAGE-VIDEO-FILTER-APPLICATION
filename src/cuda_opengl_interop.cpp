@@ -57,6 +57,7 @@ bool CudaGLInterop::registerPBOWithCUDA()
         &cudaResource,
         pbo,
         cudaGraphicsRegisterFlagsWriteDiscard
+        //cudaGraphicsRegisterFlagsNone
     );
 
     if (err != cudaSuccess)

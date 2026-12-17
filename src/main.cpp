@@ -2,13 +2,13 @@
 #include <opencv2/opencv.hpp>
 #include <cuda_runtime.h>
 #include <cstdio>
+#include <cstdlib>
+using namespace std;
 
 #include "camera_capture.h"
 #include "cuda_image_processor.h"
 #include "cuda_opengl_interop.h"
 #include "opengl_renderer.h"
-
-using namespace std;
 
 
 // Available filter
@@ -373,14 +373,16 @@ int main()
 	double totalTextureTime = 0.0;
 	double totalRenderTime = 0.0;
 	double totalEventTime = 0.0;	
-   	 double totalKernelTime = 0.0;
+   	double totalKernelTime = 0.0;
 	 
     	// FPS measurement variables
 	int frameCount = 0;
 	double fps = 0.0;
 	double averageFrameTime = 0.0;
 	auto startTime = chrono::steady_clock::now();
-
+	
+	int lastTestedFilter = 0;
+	int lastTestedRadius = 0;
 
     while (!renderer.shouldClose())
     {
@@ -577,7 +579,86 @@ int main()
 
 	cudaEventElapsedTime(&executionTime, start, stop);
 	totalKernelTime += executionTime;
+/*
+	if (lastTestedFilter != static_cast<int>(selectedFilter) ||
+    			lastTestedRadius != blurRadius)
+	{
+    		cv::Mat gpuOutput(height, width, CV_8UC3);
+    		cv::Mat cpuOutput;
 
+    		// 1. Copy GPU output to CPU
+    		cudaError_t copyError = cudaMemcpy(
+        			gpuOutput.data,
+        			d_output,
+        			pboSize,
+        			cudaMemcpyDeviceToHost
+    		);
+
+    		if (copyError != cudaSuccess)
+    		{
+        		cout << "GPU output copy failed!" << endl;
+        		exitCode = -1;
+        		break;
+    		}
+
+    		// 2. Generate CPU output
+    		if (selectedFilter == Filter::INVERSION)
+    		{
+        		cv::bitwise_not(frame, cpuOutput);
+    		}
+    		else if (selectedFilter == Filter::GRAYSCALE)
+    		{
+        		cv::cvtColor(frame, cpuOutput, cv::COLOR_BGR2GRAY);
+        		cv::cvtColor(cpuOutput, cpuOutput, cv::COLOR_GRAY2BGR);
+    		}
+    		else if (selectedFilter == Filter::BLUR)
+    		{
+        		int size = 2 * blurRadius + 1;
+
+        		cv::blur(frame, cpuOutput,
+                 	cv::Size(size, size),
+                 	cv::Point(-1, -1),
+                 	cv::BORDER_CONSTANT);
+    		}
+
+    		// 3. Compare CPU and GPU output
+    		int mismatches = 0;
+
+    		int tolerance = 1;
+
+    		if (selectedFilter == Filter::INVERSION)
+        	tolerance = 0;
+
+    		for (size_t i = 0; i < pboSize; i++)
+    		{
+        		int difference = std::abs(
+            		cpuOutput.data[i] - gpuOutput.data[i]
+        	);
+
+        	if (difference > tolerance)
+        	{
+            		mismatches++;
+        	}
+    	}	
+
+    // 4. Display test results
+    cout << "\n===== TP-02 FILTER VALIDATION =====" << endl;
+    cout << "Filter: " << static_cast<int>(selectedFilter) << endl;
+    cout << "Blur Radius: " << blurRadius << endl;
+    cout << "Compared Values: " << pboSize << endl;
+    cout << "Mismatched Values: " << mismatches << endl;
+
+    if (mismatches == 0)
+        cout << "Result: PASS" << endl;
+    else
+        cout << "Result: FAIL" << endl;
+
+    cout << "===================================" << endl;
+
+    lastTestedFilter = static_cast<int>(selectedFilter);
+    lastTestedRadius = blurRadius;
+}
+*/
 	//cout<< "Execution Time: " << executionTime << endl;
 
         // -------------------------------------
@@ -669,11 +750,12 @@ int main()
 	    	cout << "Camera Capture Time : "
          			<< totalCaptureTime / frameCount << " ms" << endl;
 
-    cout << "CUDA + PBO Time     : "
+    cout << "PBO Mapping Time     : "
          << totalCudaTime / frameCount << " ms" << endl;
 
-    cout << "Latest Kernel Time  : "
-         << executionTime << " ms" << endl;
+	cout << "Avg Kernel Time     : "
+     		<< totalKernelTime / frameCount
+     		<< " ms" << endl;
 
     cout << "Texture Update Time : "
          << totalTextureTime / frameCount << " ms" << endl;

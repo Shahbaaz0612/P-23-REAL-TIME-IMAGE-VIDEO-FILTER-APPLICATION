@@ -1,0 +1,319 @@
+
+======================================
+   CUDA IMAGE VIDEO FILTER APPLICATION
+======================================
+1. Image Inversion
+2. Grayscale
+3. Box Blur
+
+Select Filter: 
+Selected Filter: Image Inversion
+====== Camera Opened Successfully ======
+Frames/Sec: 30
+Width: 640
+Height: 480
+Backend Name: V4L2
+
+Image Width: 640
+Image Height: 480
+Input Memory: 921600 bytes
+PBO Memory: 921600 bytes
+OpenGL initialized successfully!
+PBO created successfully!
+PBO size: 921600 bytes
+PBO registered with CUDA successfully!
+OpenGL texture created successfully!
+VAO, VBO and EBO created successfully!
+
+===== Mapped Memory Information =====
+Host Pointer: 0x1022a6000
+Device Pointer: 0x1022a6000
+OpenCV Frame Pointer: 0x1022a6000
+Allocated Memory: 921600 bytes
+
+CUDA initialization completed!
+Starting frame processing...
+Shaders compiled and linked successfully!
+HUD overlay created successfully!
+
+========== PERFORMANCE ==========
+Application FPS     : 33.292
+Avg Frame Time      : 30.038 ms
+Camera Capture Time : 22.053 ms
+PBO Mapping Time     : 0.835 ms
+Avg Kernel Time     : 0.364 ms
+Texture Update Time : 0.999 ms
+OpenGL Render Time  : 3.953 ms
+Event Polling Time  : 0.246 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.967
+Avg Frame Time      : 33.371 ms
+Camera Capture Time : 26.401 ms
+PBO Mapping Time     : 1.221 ms
+Avg Kernel Time     : 0.494 ms
+Texture Update Time : 0.745 ms
+OpenGL Render Time  : 2.664 ms
+Event Polling Time  : 0.060 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.044
+Avg Frame Time      : 33.285 ms
+Camera Capture Time : 27.140 ms
+PBO Mapping Time     : 1.035 ms
+Avg Kernel Time     : 0.461 ms
+Texture Update Time : 0.658 ms
+OpenGL Render Time  : 2.395 ms
+Event Polling Time  : 0.060 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.057
+Avg Frame Time      : 33.270 ms
+Camera Capture Time : 26.571 ms
+PBO Mapping Time     : 1.323 ms
+Avg Kernel Time     : 0.504 ms
+Texture Update Time : 0.696 ms
+OpenGL Render Time  : 2.494 ms
+Event Polling Time  : 0.171 ms
+=================================
+Switched to Grayscale
+
+========== PERFORMANCE ==========
+Application FPS     : 30.047
+Avg Frame Time      : 33.281 ms
+Camera Capture Time : 26.679 ms
+PBO Mapping Time     : 1.022 ms
+Avg Kernel Time     : 0.449 ms
+Texture Update Time : 0.623 ms
+OpenGL Render Time  : 2.679 ms
+Event Polling Time  : 0.271 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.995
+Avg Frame Time      : 33.339 ms
+Camera Capture Time : 27.301 ms
+PBO Mapping Time     : 1.016 ms
+Avg Kernel Time     : 0.446 ms
+Texture Update Time : 0.646 ms
+OpenGL Render Time  : 2.206 ms
+Event Polling Time  : 0.059 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.926
+Avg Frame Time      : 33.416 ms
+Camera Capture Time : 27.144 ms
+PBO Mapping Time     : 1.124 ms
+Avg Kernel Time     : 0.476 ms
+Texture Update Time : 0.685 ms
+OpenGL Render Time  : 2.441 ms
+Event Polling Time  : 0.058 ms
+=================================
+Switched to Box Blur
+
+========== PERFORMANCE ==========
+Application FPS     : 30.098
+Avg Frame Time      : 33.224 ms
+Camera Capture Time : 27.037 ms
+PBO Mapping Time     : 1.004 ms
+Avg Kernel Time     : 0.578 ms
+Texture Update Time : 0.622 ms
+OpenGL Render Time  : 2.251 ms
+Event Polling Time  : 0.176 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.932
+Avg Frame Time      : 33.409 ms
+Camera Capture Time : 26.146 ms
+PBO Mapping Time     : 1.179 ms
+Avg Kernel Time     : 1.394 ms
+Texture Update Time : 0.684 ms
+OpenGL Render Time  : 2.349 ms
+Event Polling Time  : 0.151 ms
+=================================
+Blur radius: 4 (9x9)
+
+========== PERFORMANCE ==========
+Application FPS     : 29.667
+Avg Frame Time      : 33.708 ms
+Camera Capture Time : 26.359 ms
+PBO Mapping Time     : 1.125 ms
+Avg Kernel Time     : 1.569 ms
+Texture Update Time : 0.638 ms
+OpenGL Render Time  : 2.320 ms
+Event Polling Time  : 0.167 ms
+=================================
+Blur radius: 5 (11x11)
+Blur radius: 6 (13x13)
+
+========== PERFORMANCE ==========
+Application FPS     : 30.349
+Avg Frame Time      : 32.950 ms
+Camera Capture Time : 23.811 ms
+PBO Mapping Time     : 1.054 ms
+Avg Kernel Time     : 2.829 ms
+Texture Update Time : 0.623 ms
+OpenGL Render Time  : 2.372 ms
+Event Polling Time  : 0.464 ms
+=================================
+Blur radius: 7 (15x15)
+
+========== PERFORMANCE ==========
+Application FPS     : 29.870
+Avg Frame Time      : 33.478 ms
+Camera Capture Time : 22.058 ms
+PBO Mapping Time     : 0.903 ms
+Avg Kernel Time     : 5.205 ms
+Texture Update Time : 0.634 ms
+OpenGL Render Time  : 2.519 ms
+Event Polling Time  : 0.512 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.040
+Avg Frame Time      : 33.289 ms
+Camera Capture Time : 21.812 ms
+PBO Mapping Time     : 1.024 ms
+Avg Kernel Time     : 5.351 ms
+Texture Update Time : 0.652 ms
+OpenGL Render Time  : 2.291 ms
+Event Polling Time  : 0.673 ms
+=================================
+Blur radius: 6 (13x13)
+Blur radius: 5 (11x11)
+Blur radius: 4 (9x9)
+Blur radius: 3 (7x7)
+Blur radius: 2 (5x5)
+Blur radius: 1 (3x3)
+
+========== PERFORMANCE ==========
+Application FPS     : 30.072
+Avg Frame Time      : 33.253 ms
+Camera Capture Time : 25.241 ms
+PBO Mapping Time     : 0.859 ms
+Avg Kernel Time     : 2.155 ms
+Texture Update Time : 0.528 ms
+OpenGL Render Time  : 2.105 ms
+Event Polling Time  : 0.643 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.992
+Avg Frame Time      : 33.342 ms
+Camera Capture Time : 26.107 ms
+PBO Mapping Time     : 1.215 ms
+Avg Kernel Time     : 0.610 ms
+Texture Update Time : 0.741 ms
+OpenGL Render Time  : 2.592 ms
+Event Polling Time  : 0.516 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.892
+Avg Frame Time      : 33.454 ms
+Camera Capture Time : 26.436 ms
+PBO Mapping Time     : 1.121 ms
+Avg Kernel Time     : 0.656 ms
+Texture Update Time : 0.702 ms
+OpenGL Render Time  : 2.458 ms
+Event Polling Time  : 0.483 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.240
+Avg Frame Time      : 33.069 ms
+Camera Capture Time : 26.134 ms
+PBO Mapping Time     : 0.904 ms
+Avg Kernel Time     : 0.560 ms
+Texture Update Time : 0.463 ms
+OpenGL Render Time  : 2.027 ms
+Event Polling Time  : 1.325 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.860
+Avg Frame Time      : 33.489 ms
+Camera Capture Time : 26.456 ms
+PBO Mapping Time     : 1.179 ms
+Avg Kernel Time     : 0.616 ms
+Texture Update Time : 0.645 ms
+OpenGL Render Time  : 2.410 ms
+Event Polling Time  : 0.662 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.034
+Avg Frame Time      : 33.296 ms
+Camera Capture Time : 25.893 ms
+PBO Mapping Time     : 0.844 ms
+Avg Kernel Time     : 0.576 ms
+Texture Update Time : 0.498 ms
+OpenGL Render Time  : 2.342 ms
+Event Polling Time  : 1.444 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.943
+Avg Frame Time      : 33.396 ms
+Camera Capture Time : 26.384 ms
+PBO Mapping Time     : 0.834 ms
+Avg Kernel Time     : 0.576 ms
+Texture Update Time : 0.541 ms
+OpenGL Render Time  : 2.330 ms
+Event Polling Time  : 1.058 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.849
+Avg Frame Time      : 33.502 ms
+Camera Capture Time : 26.132 ms
+PBO Mapping Time     : 1.067 ms
+Avg Kernel Time     : 0.633 ms
+Texture Update Time : 0.653 ms
+OpenGL Render Time  : 2.838 ms
+Event Polling Time  : 0.483 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.016
+Avg Frame Time      : 33.315 ms
+Camera Capture Time : 26.135 ms
+PBO Mapping Time     : 0.907 ms
+Avg Kernel Time     : 0.555 ms
+Texture Update Time : 0.470 ms
+OpenGL Render Time  : 2.252 ms
+Event Polling Time  : 1.323 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 30.195
+Avg Frame Time      : 33.118 ms
+Camera Capture Time : 26.978 ms
+PBO Mapping Time     : 0.887 ms
+Avg Kernel Time     : 0.581 ms
+Texture Update Time : 0.609 ms
+OpenGL Render Time  : 2.173 ms
+Event Polling Time  : 0.322 ms
+=================================
+
+========== PERFORMANCE ==========
+Application FPS     : 29.993
+Avg Frame Time      : 33.341 ms
+Camera Capture Time : 27.970 ms
+PBO Mapping Time     : 0.770 ms
+Avg Kernel Time     : 0.526 ms
+Texture Update Time : 0.424 ms
+OpenGL Render Time  : 1.948 ms
+Event Polling Time  : 0.062 ms
+=================================
+
+Releasing resources...
+CUDA-OpenGL interop cleanup completed!
+OpenGL resources released!
+Application terminated!
+OpenGL resources released!
