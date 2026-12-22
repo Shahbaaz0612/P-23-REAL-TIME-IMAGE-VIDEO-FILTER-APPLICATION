@@ -394,23 +394,9 @@ bool OpenGLRenderer::createShaderProgram()
         uniform int isGray;
 
         void main()
-        {
-            vec4 pixel = texture(imageTexture, TexCoord);
-
-            if (isGray == 1)
-            {
-                FragColor = vec4(
-                    pixel.r,
-                    pixel.r,
-                    pixel.r,
-                    1.0
-                );
+        	{
+            	FragColor = texture(imageTexture, TexCoord);
             }
-            else
-            {
-		FragColor = vec4(pixel.rgb, 1.0);
-            }
-        }
 
     )";
 
