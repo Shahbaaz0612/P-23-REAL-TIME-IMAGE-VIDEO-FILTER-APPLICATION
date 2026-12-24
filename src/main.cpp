@@ -152,7 +152,18 @@ int main()
     // Output memory depends on selected filter
 
     size_t pboSize = totalPixels * channels;
+	
+	
+	const int maxWidth = 1920;
+	const int maxHeight = 1080;
 
+	const size_t maxBytes = maxWidth * maxHeight * channels;
+
+	if (width > maxWidth || height > maxHeight)
+	{
+    		cout << "Unsupported initial resolution!" << endl;
+	    	return -1;
+	}
 
     cout << "\nImage Width: " << width << endl;
     cout << "Image Height: " << height << endl;
@@ -189,7 +200,7 @@ int main()
 
 
     // Create PBO and allocate memory
-    if (!interop.createPBO(pboSize))
+    if (!interop.createPBO(maxBytes))
     {
         cout << "PBO creation failed!" << endl;
         renderer.cleanup();
@@ -243,7 +254,7 @@ int main()
 	// Allocate mapped pinned host memory
 	cudaError_t err = cudaHostAlloc(
     		(void**)&h_input,
-    		inputBytes,
+    		maxBytes,
     		cudaHostAllocMapped
 	);
 
@@ -386,6 +397,76 @@ int main()
 
     while (!renderer.shouldClose())
     {
+	    // Runtime resolution selection
+		int resolution = renderer.getResolutionSelection();
+
+		if (resolution != 0)
+		{
+    			int newWidth = 640;
+    			int newHeight = 480;
+
+    			if (resolution == 2)
+    			{
+        newWidth = 1280;
+        newHeight = 720;
+    }
+    else if (resolution == 3)
+    {
+        newWidth = 1920;
+        newHeight = 1080;
+    }
+
+	if (newWidth != width || newHeight != height)
+    {
+        cv::Mat testFrame;
+
+        // Change camera resolution
+        if (!camera.changeResolution(newWidth, newHeight, testFrame))
+        {
+            exitCode = -1;
+            break;
+        }
+
+        // Get actual captured resolution
+        width = testFrame.cols;
+        height = testFrame.rows;
+
+        // Validate frame
+        if (width <= 0 || height <= 0 ||
+            width > maxWidth || height > maxHeight ||
+            testFrame.type() != CV_8UC3)
+        {
+            cout << "Unsupported frame!" << endl;
+            exitCode = -1;
+            break;
+        }
+
+        // Reuse existing mapped host memory
+        frame = cv::Mat(height, width, CV_8UC3, h_input);
+
+        // Resize texture
+        if (!renderer.resizeTexture(width, height))
+        {
+            exitCode = -1;
+            break;
+        }
+
+        // Update active memory sizes
+        totalPixels = static_cast<size_t>(width) * height;
+        inputBytes = totalPixels * 3;
+        pboSize = totalPixels * channels;
+
+        // Recalculate CUDA grid
+        grid = dim3(
+            (width + block.x - 1) / block.x,
+            (height + block.y - 1) / block.y
+        );
+
+        cout << "Resolution: "
+             << width << " x " << height << endl;
+    }
+}
+
 	 // =========================================
     	 // Runtime filter selection
     	 // =========================================

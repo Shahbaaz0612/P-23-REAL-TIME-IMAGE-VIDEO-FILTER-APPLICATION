@@ -37,6 +37,13 @@ bool CameraCapture::captureFrame(cv::Mat& frame)
     return true;
 }
 
+bool CameraCapture::changeResolution(int width, int height, cv::Mat& frame)
+{
+    cap.set(cv::CAP_PROP_FRAME_WIDTH, width);
+    cap.set(cv::CAP_PROP_FRAME_HEIGHT, height);
+
+    return captureFrame(frame);
+}
 
 // Release camera
 void CameraCapture::releaseCamera()

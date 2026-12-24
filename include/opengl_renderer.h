@@ -47,6 +47,10 @@ public:
 	// Blur radius key control:
 	int getBlurRadiusChange();
 
+	int getResolutionSelection();
+
+	bool resizeTexture(int newWidth, int newHeight);
+
 	// HUD overlay
 	bool createHud(int hudWidth, int hudHeight);
 	void updateHud(const unsigned char* bgrData);
@@ -115,6 +119,8 @@ void processInput();
 // Previous state of '[' and ']' keys
     bool leftBracketWasPressed = false;
     bool rightBracketWasPressed = false;
+
+    int previousResolutionKey = 0;
     
 };
 

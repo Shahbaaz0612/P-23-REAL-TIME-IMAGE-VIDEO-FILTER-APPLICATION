@@ -1154,8 +1154,54 @@ void OpenGLRenderer::cleanup()
     cout << "OpenGL resources released!" << endl;
 }
 
-// Destructor
+int OpenGLRenderer::getResolutionSelection()
+{
+    int key = 0;
 
+    if (glfwGetKey(window, GLFW_KEY_4) == GLFW_PRESS)
+        key = 1;
+
+    else if (glfwGetKey(window, GLFW_KEY_5) == GLFW_PRESS)
+        key = 2;
+
+    else if (glfwGetKey(window, GLFW_KEY_6) == GLFW_PRESS)
+        key = 3;
+
+    int result = (key != previousResolutionKey) ? key : 0;
+
+    previousResolutionKey = key;
+
+    return result;
+}
+
+
+bool OpenGLRenderer::resizeTexture(int newWidth, int newHeight)
+{
+    makeContextCurrent();
+
+    glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
+
+    glBindTexture(GL_TEXTURE_2D, texture);
+
+    glTexImage2D(
+        GL_TEXTURE_2D, 0, GL_RGB8,
+        newWidth, newHeight, 0,
+        GL_BGR, GL_UNSIGNED_BYTE, nullptr
+    );
+
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    if (glGetError() != GL_NO_ERROR)
+        return false;
+
+    width = newWidth;
+    height = newHeight;
+
+    return true;
+}
+
+
+// Destructor
 OpenGLRenderer::~OpenGLRenderer()
 {
     cleanup();

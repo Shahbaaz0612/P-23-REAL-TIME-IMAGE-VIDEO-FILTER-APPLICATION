@@ -12,6 +12,8 @@ public:
 
     // Capture one frame
     bool captureFrame(cv::Mat& frame);
+	
+    bool changeResolution(int width, int height, cv::Mat& frame);
 
     // Release camera
     void releaseCamera();
