@@ -41,16 +41,7 @@ void drawHudImage(cv::Mat& hudImage, double fps, double kernelMs, double renderM
 }
 
 int main()
-{
-	cudaError_t mappingError = cudaSetDeviceFlags(cudaDeviceMapHost);
-
-	if (mappingError != cudaSuccess)
-	{
-    		cout << "Failed to enable host memory mapping: "
-         		<< cudaGetErrorString(mappingError) << endl;
-    		return -1;
-	}
-	
+{	
     // =========================================
     // 1. SELECT FILTER
     // =========================================
